@@ -19,4 +19,37 @@ class Formatters {
     }
     return '${km.toStringAsFixed(1)} km';
   }
+
+  static String formatDuration(Duration duration) {
+    final minutes = duration.inMinutes;
+    final seconds = duration.inSeconds % 60;
+    return '${minutes.toString().padLeft(2, '0')}:${seconds.toString().padLeft(2, '0')}';
+  }
+
+  static String safeInitials(String? name, {String fallback = '?'}) {
+    if (name == null || name.trim().isEmpty) return fallback;
+    final trimmed = name.trim();
+    final parts = trimmed.split(RegExp(r'\s+'));
+    if (parts.length >= 2 && parts[0].isNotEmpty && parts[1].isNotEmpty) {
+      return '${parts[0][0]}${parts[1][0]}'.toUpperCase();
+    }
+    return trimmed[0].toUpperCase();
+  }
+
+  static String safeShortId(String? id, {int maxLength = 6}) {
+    if (id == null || id.isEmpty) return 'N/A';
+    if (id.length <= maxLength) return id;
+    return id.substring(0, maxLength);
+  }
+
+  static String getTimeOfDayGreeting({DateTime? time}) {
+    final hour = (time ?? DateTime.now()).hour;
+    if (hour < 12) {
+      return 'Good morning';
+    } else if (hour < 17) {
+      return 'Good afternoon';
+    } else {
+      return 'Good evening';
+    }
+  }
 }

@@ -13,7 +13,7 @@ class EmergencyEvent {
   final bool evidenceRecordingStarted;
   final DateTime? resolvedAt;
 
-  EmergencyEvent({
+  const EmergencyEvent({
     required this.id,
     required this.userId,
     required this.timestamp,
@@ -28,6 +28,42 @@ class EmergencyEvent {
     this.evidenceRecordingStarted = true,
     this.resolvedAt,
   });
+
+  bool get isActive => status == 'active';
+  bool get isResolved => status == 'resolved';
+  bool get isCancelled => status == 'cancelled';
+
+  EmergencyEvent copyWith({
+    String? id,
+    String? userId,
+    DateTime? timestamp,
+    double? latitude,
+    double? longitude,
+    String? address,
+    String? status,
+    String? triggerType,
+    bool? contactsNotified,
+    bool? communityNotified,
+    bool? authoritiesNotified,
+    bool? evidenceRecordingStarted,
+    DateTime? resolvedAt,
+  }) {
+    return EmergencyEvent(
+      id: id ?? this.id,
+      userId: userId ?? this.userId,
+      timestamp: timestamp ?? this.timestamp,
+      latitude: latitude ?? this.latitude,
+      longitude: longitude ?? this.longitude,
+      address: address ?? this.address,
+      status: status ?? this.status,
+      triggerType: triggerType ?? this.triggerType,
+      contactsNotified: contactsNotified ?? this.contactsNotified,
+      communityNotified: communityNotified ?? this.communityNotified,
+      authoritiesNotified: authoritiesNotified ?? this.authoritiesNotified,
+      evidenceRecordingStarted: evidenceRecordingStarted ?? this.evidenceRecordingStarted,
+      resolvedAt: resolvedAt ?? this.resolvedAt,
+    );
+  }
 
   Map<String, dynamic> toJson() => {
         'id': id,
@@ -45,19 +81,39 @@ class EmergencyEvent {
         'resolvedAt': resolvedAt?.toIso8601String(),
       };
 
-  factory EmergencyEvent.fromJson(Map<String, dynamic> json) => EmergencyEvent(
-        id: json['id'] ?? '',
-        userId: json['userId'] ?? '',
-        timestamp: DateTime.parse(json['timestamp']),
-        latitude: (json['latitude'] as num).toDouble(),
-        longitude: (json['longitude'] as num).toDouble(),
-        address: json['address'] ?? '',
-        status: json['status'] ?? 'active',
-        triggerType: json['triggerType'] ?? 'manual',
-        contactsNotified: json['contactsNotified'] ?? false,
-        communityNotified: json['communityNotified'] ?? false,
-        authoritiesNotified: json['authoritiesNotified'] ?? false,
-        evidenceRecordingStarted: json['evidenceRecordingStarted'] ?? false,
-        resolvedAt: json['resolvedAt'] != null ? DateTime.parse(json['resolvedAt']) : null,
-      );
+  factory EmergencyEvent.fromJson(Map<String, dynamic> json) {
+    DateTime parsedTime;
+    try {
+      parsedTime = json['timestamp'] != null
+          ? DateTime.parse(json['timestamp'])
+          : DateTime.now();
+    } catch (_) {
+      parsedTime = DateTime.now();
+    }
+
+    DateTime? resolvedTime;
+    if (json['resolvedAt'] != null) {
+      try {
+        resolvedTime = DateTime.parse(json['resolvedAt']);
+      } catch (_) {
+        resolvedTime = null;
+      }
+    }
+
+    return EmergencyEvent(
+      id: json['id'] ?? '',
+      userId: json['userId'] ?? '',
+      timestamp: parsedTime,
+      latitude: (json['latitude'] as num?)?.toDouble() ?? 0.0,
+      longitude: (json['longitude'] as num?)?.toDouble() ?? 0.0,
+      address: json['address'] ?? '',
+      status: json['status'] ?? 'active',
+      triggerType: json['triggerType'] ?? 'manual',
+      contactsNotified: json['contactsNotified'] ?? false,
+      communityNotified: json['communityNotified'] ?? false,
+      authoritiesNotified: json['authoritiesNotified'] ?? false,
+      evidenceRecordingStarted: json['evidenceRecordingStarted'] ?? false,
+      resolvedAt: resolvedTime,
+    );
+  }
 }

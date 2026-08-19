@@ -4,20 +4,22 @@
 *.pyc
 *.swp
 .DS_Store
+Thumbs.db
 .atom/
 .buildlog/
 .history
 .svn/
 .swiftpm/
 
-# User-specific files
+# User & IDE specific
 *.rs.bk
 *.user
 *.userosv
 *.suo
-*.user
-*.userosv
 *.sln.docstates
+.idea/
+*.iml
+.vscode/
 
 # Flutter / Dart specific
 .dart_tool/
@@ -28,11 +30,23 @@
 .pub/
 build/
 
-# Environment files with secrets
+# Secrets & Environment files
 .env
-.env.production
-.env.local
+.env.*
+!.env.example
 local.properties
+
+# Keystores & Certificates
+*.keystore
+*.jks
+*.p12
+*.key
+*.pem
+*.mobileprovision
+
+# Firebase & Cloud Credentials
+google-services.json
+GoogleService-Info.plist
 
 # Android specific
 android/app/debug/
@@ -47,3 +61,5 @@ ios/Flutter/Generated.xcconfig
 ios/Flutter/flutter_export_environment.sh
 ios/Runner.xcodeproj/project.xcworkspace/
 ios/Runner.xcodeproj/xcuserdata/
+ios/Pods/
+Podfile.lock

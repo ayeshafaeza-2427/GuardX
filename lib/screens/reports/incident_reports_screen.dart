@@ -16,7 +16,18 @@ class IncidentReportsScreen extends ConsumerWidget {
       appBar: AppBar(title: const Text('Incident Reports & Timeline')),
       body: reportsState.when(
         data: (reports) => reports.isEmpty
-            ? const Center(child: Text('No emergency incident reports generated.'))
+            ? const Center(
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Icon(Icons.description_outlined, size: 64, color: Colors.grey),
+                    SizedBox(height: 16),
+                    Text('No emergency incident reports generated.', style: TextStyle(fontSize: 16, color: Colors.grey)),
+                    SizedBox(height: 8),
+                    Text('Reports are generated when an SOS emergency is resolved.', style: TextStyle(fontSize: 13, color: Colors.grey)),
+                  ],
+                ),
+              )
             : ListView.builder(
                 padding: const EdgeInsets.all(16),
                 itemCount: reports.length,
@@ -35,7 +46,7 @@ class IncidentReportsScreen extends ConsumerWidget {
                         child: const Icon(Icons.description_rounded, color: AppColors.safeGreen),
                       ),
                       title: Text(
-                        'Incident Report #${report.id.substring(0, 6)}',
+                        'Incident Report #${Formatters.safeShortId(report.id)}',
                         style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 15),
                       ),
                       subtitle: Column(

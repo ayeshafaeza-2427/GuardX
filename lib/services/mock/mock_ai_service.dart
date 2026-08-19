@@ -9,13 +9,16 @@ class MockAIService implements AIService {
     required bool isSoloMovement,
     required String crowdDensity,
   }) async {
-    await Future.delayed(const Duration(milliseconds: 300));
+    await Future.delayed(const Duration(milliseconds: 150));
     final isLateNight = time.hour >= 21 || time.hour <= 5;
-    
+
     int riskScore = 15;
     if (isLateNight) riskScore += 35;
     if (isSoloMovement) riskScore += 20;
     if (crowdDensity == 'Isolated') riskScore += 25;
+
+    riskScore = riskScore.clamp(0, 100);
+    final int safetyScore = (100 - riskScore).clamp(0, 100);
 
     String riskLabel = 'Low Risk';
     if (riskScore > 70) {
@@ -26,6 +29,7 @@ class MockAIService implements AIService {
 
     return {
       'riskScore': riskScore,
+      'safetyScore': safetyScore,
       'riskLabel': riskLabel,
       'factors': [
         if (isLateNight) 'Late night hours (9 PM - 5 AM)',

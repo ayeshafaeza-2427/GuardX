@@ -139,7 +139,7 @@ class MockData {
       id: 'ev_2',
       emergencyEventId: 'evt_1',
       type: 'location_log',
-      filePath: '/storage/emulated/0/SafeSphere/loc_20260817_1032.json',
+      filePath: '/storage/emulated/0/ResQ/loc_20260817_1032.json',
       timestamp: DateTime.now().subtract(const Duration(hours: 4)),
       durationSeconds: 120,
       syncStatus: 'Local',

@@ -7,7 +7,7 @@ class UserModel {
   final int safetyScore;
   final bool isGuardian;
 
-  UserModel({
+  const UserModel({
     required this.id,
     required this.name,
     required this.email,
@@ -16,6 +16,26 @@ class UserModel {
     this.safetyScore = 85,
     this.isGuardian = false,
   });
+
+  UserModel copyWith({
+    String? id,
+    String? name,
+    String? email,
+    String? phone,
+    String? avatarUrl,
+    int? safetyScore,
+    bool? isGuardian,
+  }) {
+    return UserModel(
+      id: id ?? this.id,
+      name: name ?? this.name,
+      email: email ?? this.email,
+      phone: phone ?? this.phone,
+      avatarUrl: avatarUrl ?? this.avatarUrl,
+      safetyScore: (safetyScore ?? this.safetyScore).clamp(0, 100),
+      isGuardian: isGuardian ?? this.isGuardian,
+    );
+  }
 
   Map<String, dynamic> toJson() => {
         'id': id,
@@ -33,7 +53,7 @@ class UserModel {
         email: json['email'] ?? '',
         phone: json['phone'] ?? '',
         avatarUrl: json['avatarUrl'],
-        safetyScore: json['safetyScore'] ?? 85,
+        safetyScore: ((json['safetyScore'] as num?)?.toInt() ?? 85).clamp(0, 100),
         isGuardian: json['isGuardian'] ?? false,
       );
 }

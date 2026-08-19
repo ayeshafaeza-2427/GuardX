@@ -17,6 +17,12 @@ class MockSensorService implements SensorService {
 
   // Manual trigger for testing shake in demo mode
   void simulateShakeEvent() {
-    _controller.add(true);
+    if (!_controller.isClosed) {
+      _controller.add(true);
+    }
+  }
+
+  void dispose() {
+    _controller.close();
   }
 }

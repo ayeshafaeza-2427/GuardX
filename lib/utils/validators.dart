@@ -46,4 +46,25 @@ class Validators {
     }
     return null;
   }
+
+  static String? validatePositiveInteger(String? value, String fieldName) {
+    if (value == null || value.trim().isEmpty) {
+      return '$fieldName is required';
+    }
+    final intVal = int.tryParse(value.trim());
+    if (intVal == null || intVal <= 0) {
+      return '$fieldName must be a positive number';
+    }
+    return null;
+  }
+
+  static String? validateDurationMinutes(int? minutes) {
+    if (minutes == null || minutes <= 0) {
+      return 'Please select a valid duration';
+    }
+    if (minutes > 1440) {
+      return 'Duration cannot exceed 24 hours (1440 minutes)';
+    }
+    return null;
+  }
 }

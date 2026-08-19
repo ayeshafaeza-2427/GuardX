@@ -6,7 +6,7 @@ class EmergencyContact {
   final bool isPrimary;
   final String priority; // e.g. "P1", "P2"
 
-  EmergencyContact({
+  const EmergencyContact({
     required this.id,
     required this.name,
     required this.phone,
@@ -14,6 +14,24 @@ class EmergencyContact {
     this.isPrimary = false,
     this.priority = 'P1',
   });
+
+  EmergencyContact copyWith({
+    String? id,
+    String? name,
+    String? phone,
+    String? relationship,
+    bool? isPrimary,
+    String? priority,
+  }) {
+    return EmergencyContact(
+      id: id ?? this.id,
+      name: name ?? this.name,
+      phone: phone ?? this.phone,
+      relationship: relationship ?? this.relationship,
+      isPrimary: isPrimary ?? this.isPrimary,
+      priority: priority ?? this.priority,
+    );
+  }
 
   Map<String, dynamic> toJson() => {
         'id': id,

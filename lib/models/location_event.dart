@@ -6,7 +6,7 @@ class LocationEvent {
   final double speed;
   final double accuracy;
 
-  LocationEvent({
+  const LocationEvent({
     required this.latitude,
     required this.longitude,
     required this.address,
@@ -14,6 +14,24 @@ class LocationEvent {
     this.speed = 0.0,
     this.accuracy = 5.0,
   });
+
+  LocationEvent copyWith({
+    double? latitude,
+    double? longitude,
+    String? address,
+    DateTime? timestamp,
+    double? speed,
+    double? accuracy,
+  }) {
+    return LocationEvent(
+      latitude: latitude ?? this.latitude,
+      longitude: longitude ?? this.longitude,
+      address: address ?? this.address,
+      timestamp: timestamp ?? this.timestamp,
+      speed: speed ?? this.speed,
+      accuracy: accuracy ?? this.accuracy,
+    );
+  }
 
   Map<String, dynamic> toJson() => {
         'latitude': latitude,
@@ -24,12 +42,23 @@ class LocationEvent {
         'accuracy': accuracy,
       };
 
-  factory LocationEvent.fromJson(Map<String, dynamic> json) => LocationEvent(
-        latitude: (json['latitude'] as num).toDouble(),
-        longitude: (json['longitude'] as num).toDouble(),
-        address: json['address'] ?? '',
-        timestamp: DateTime.parse(json['timestamp']),
-        speed: (json['speed'] as num?)?.toDouble() ?? 0.0,
-        accuracy: (json['accuracy'] as num?)?.toDouble() ?? 5.0,
-      );
+  factory LocationEvent.fromJson(Map<String, dynamic> json) {
+    DateTime ts;
+    try {
+      ts = json['timestamp'] != null
+          ? DateTime.parse(json['timestamp'])
+          : DateTime.now();
+    } catch (_) {
+      ts = DateTime.now();
+    }
+
+    return LocationEvent(
+      latitude: (json['latitude'] as num?)?.toDouble() ?? 0.0,
+      longitude: (json['longitude'] as num?)?.toDouble() ?? 0.0,
+      address: json['address'] ?? '',
+      timestamp: ts,
+      speed: (json['speed'] as num?)?.toDouble() ?? 0.0,
+      accuracy: (json['accuracy'] as num?)?.toDouble() ?? 5.0,
+    );
+  }
 }

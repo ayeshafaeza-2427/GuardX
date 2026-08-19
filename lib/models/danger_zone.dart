@@ -8,7 +8,7 @@ class DangerZone {
   final String riskLevel; // Low, Moderate, High, Critical
   final String category; // High Crime, Poor Lighting, Unstaffed Area, Recent Incident
 
-  DangerZone({
+  const DangerZone({
     required this.id,
     required this.title,
     required this.description,
@@ -18,6 +18,28 @@ class DangerZone {
     required this.riskLevel,
     required this.category,
   });
+
+  DangerZone copyWith({
+    String? id,
+    String? title,
+    String? description,
+    double? latitude,
+    double? longitude,
+    double? radiusMeters,
+    String? riskLevel,
+    String? category,
+  }) {
+    return DangerZone(
+      id: id ?? this.id,
+      title: title ?? this.title,
+      description: description ?? this.description,
+      latitude: latitude ?? this.latitude,
+      longitude: longitude ?? this.longitude,
+      radiusMeters: radiusMeters ?? this.radiusMeters,
+      riskLevel: riskLevel ?? this.riskLevel,
+      category: category ?? this.category,
+    );
+  }
 
   Map<String, dynamic> toJson() => {
         'id': id,
@@ -34,9 +56,9 @@ class DangerZone {
         id: json['id'] ?? '',
         title: json['title'] ?? '',
         description: json['description'] ?? '',
-        latitude: (json['latitude'] as num).toDouble(),
-        longitude: (json['longitude'] as num).toDouble(),
-        radiusMeters: (json['radiusMeters'] as num).toDouble(),
+        latitude: (json['latitude'] as num?)?.toDouble() ?? 0.0,
+        longitude: (json['longitude'] as num?)?.toDouble() ?? 0.0,
+        radiusMeters: (json['radiusMeters'] as num?)?.toDouble() ?? 100.0,
         riskLevel: json['riskLevel'] ?? 'Moderate',
         category: json['category'] ?? 'General Warning',
       );

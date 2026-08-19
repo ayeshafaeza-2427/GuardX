@@ -14,6 +14,12 @@ class MockVoiceService implements VoiceService {
   void stopListening() {}
 
   void simulateVoiceKeyword(String phrase) {
-    _controller.add(phrase);
+    if (!_controller.isClosed) {
+      _controller.add(phrase);
+    }
+  }
+
+  void dispose() {
+    _controller.close();
   }
 }

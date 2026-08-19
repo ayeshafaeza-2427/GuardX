@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import '../../app/theme/app_colors.dart';
 import '../../widgets/risk_badge.dart';
 import '../../providers/safety_provider.dart';
+import '../../models/danger_zone.dart';
 
 class SafetyMapScreen extends ConsumerStatefulWidget {
   const SafetyMapScreen({super.key});
@@ -15,9 +16,64 @@ class SafetyMapScreen extends ConsumerStatefulWidget {
 class _SafetyMapScreenState extends ConsumerState<SafetyMapScreen> {
   String _selectedFilter = 'All';
 
+  void _showZoneDetails(BuildContext context, String title, String category, String description, String risk) {
+    showModalBottomSheet(
+      context: context,
+      backgroundColor: AppColors.darkSurface,
+      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(20))),
+      builder: (ctx) => Padding(
+        padding: const EdgeInsets.all(24.0),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    title,
+                    style: const TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold),
+                  ),
+                ),
+                RiskBadge(riskLevel: risk),
+              ],
+            ),
+            const SizedBox(height: 8),
+            Text(category, style: const TextStyle(color: AppColors.accentBlue, fontWeight: FontWeight.bold, fontSize: 13)),
+            const SizedBox(height: 12),
+            Text(description, style: const TextStyle(color: AppColors.gray300, fontSize: 14)),
+            const SizedBox(height: 24),
+            Row(
+              children: [
+                Expanded(
+                  child: ElevatedButton.icon(
+                    style: ElevatedButton.styleFrom(backgroundColor: AppColors.accentBlue),
+                    icon: const Icon(Icons.alt_route_rounded),
+                    label: const Text('Reroute Around Area'),
+                    onPressed: () {
+                      Navigator.pop(ctx);
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(content: Text('Optimal safe avoidance detour calculated!')),
+                      );
+                    },
+                  ),
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
-    final dangerZones = ref.watch(dangerZonesProvider);
+    final dangerZonesAsync = ref.watch(dangerZonesProvider);
+    final safePlaces = ref.watch(safePlacesProvider);
+
+    final showDangerZones = _selectedFilter == 'All' || _selectedFilter == 'Danger Zones';
+    final showPolice = _selectedFilter == 'All' || _selectedFilter == 'Police';
+    final showSafePlaces = _selectedFilter == 'All' || _selectedFilter == 'Safe Zones' || _selectedFilter == 'Hospitals';
 
     return Scaffold(
       appBar: AppBar(
@@ -25,6 +81,7 @@ class _SafetyMapScreenState extends ConsumerState<SafetyMapScreen> {
         actions: [
           IconButton(
             icon: const Icon(Icons.my_location_rounded, color: AppColors.accentBlue),
+            tooltip: 'Center Location',
             onPressed: () {
               ScaffoldMessenger.of(context).showSnackBar(
                 const SnackBar(content: Text('Map centered on current GPS location')),
@@ -57,25 +114,89 @@ class _SafetyMapScreenState extends ConsumerState<SafetyMapScreen> {
                   ),
                 ),
                 // Danger zone marker 1
-                const Positioned(
-                  top: 140,
-                  left: 80,
-                  child: Icon(Icons.warning_amber_rounded, color: AppColors.emergencyRed, size: 32),
-                ),
-                // Police Station marker
-                Positioned(
-                  top: 320,
-                  left: 260,
-                  child: GestureDetector(
-                    onTap: () => context.push('/safety/nearby'),
-                    child: const Column(
-                      children: [
-                        Icon(Icons.local_police_rounded, color: AppColors.safeGreen, size: 32),
-                        Text('Police Stn', style: TextStyle(color: Colors.white, fontSize: 10, fontWeight: FontWeight.bold)),
-                      ],
+                if (showDangerZones)
+                  Positioned(
+                    top: 140,
+                    left: 80,
+                    child: GestureDetector(
+                      onTap: () => _showZoneDetails(
+                        context,
+                        'Underpass Construction Zone',
+                        'Poor Lighting & Construction',
+                        'Isolated pedestrian walkway with reported poor lighting after 9 PM.',
+                        'High',
+                      ),
+                      child: const Column(
+                        children: [
+                          Icon(Icons.warning_amber_rounded, color: AppColors.emergencyRed, size: 34),
+                          Text('High Risk', style: TextStyle(color: AppColors.emergencyRed, fontSize: 10, fontWeight: FontWeight.bold)),
+                        ],
+                      ),
                     ),
                   ),
-                ),
+                // Danger zone marker 2
+                if (showDangerZones)
+                  Positioned(
+                    top: 180,
+                    left: 280,
+                    child: GestureDetector(
+                      onTap: () => _showZoneDetails(
+                        context,
+                        'Central Park West Exit',
+                        'Recent Phone Snatching Incidents',
+                        'Recent reports of suspicious loitering and phone snatchings near park exit.',
+                        'Moderate',
+                      ),
+                      child: const Column(
+                        children: [
+                          Icon(Icons.warning_rounded, color: AppColors.warningAmber, size: 30),
+                          Text('Moderate', style: TextStyle(color: AppColors.warningAmber, fontSize: 10, fontWeight: FontWeight.bold)),
+                        ],
+                      ),
+                    ),
+                  ),
+                // Police Station marker
+                if (showPolice)
+                  Positioned(
+                    top: 320,
+                    left: 260,
+                    child: GestureDetector(
+                      onTap: () => _showZoneDetails(
+                        context,
+                        'Connaught Place Police Station',
+                        '24/7 Verified Police Helpdesk',
+                        'Staffed 24/7 with immediate response units and emergency dispatch hotline.',
+                        'Safe',
+                      ),
+                      child: const Column(
+                        children: [
+                          Icon(Icons.local_police_rounded, color: AppColors.safeGreen, size: 32),
+                          Text('Police Stn', style: TextStyle(color: Colors.white, fontSize: 10, fontWeight: FontWeight.bold)),
+                        ],
+                      ),
+                    ),
+                  ),
+                // Safe Haven Pharmacy
+                if (showSafePlaces)
+                  Positioned(
+                    top: 310,
+                    left: 70,
+                    child: GestureDetector(
+                      onTap: () => _showZoneDetails(
+                        context,
+                        '24/7 Safe Haven Pharmacy',
+                        'Verified Safe Refuge Spot',
+                        'Well-lit 24/7 medical store with CCTV monitoring and safe phone charging.',
+                        'Safe',
+                      ),
+                      child: const Column(
+                        children: [
+                          Icon(Icons.local_pharmacy_rounded, color: AppColors.safeGreen, size: 30),
+                          Text('Safe Haven', style: TextStyle(color: Colors.white, fontSize: 10, fontWeight: FontWeight.bold)),
+                        ],
+                      ),
+                    ),
+                  ),
               ],
             ),
           ),
@@ -94,7 +215,7 @@ class _SafetyMapScreenState extends ConsumerState<SafetyMapScreen> {
                     child: ChoiceChip(
                       label: Text(filter),
                       selected: isSelected,
-                      selectedColor: AppColors.emergencyRed,
+                      selectedColor: AppColors.accentBlue,
                       labelStyle: TextStyle(
                         color: isSelected ? Colors.white : AppColors.textPrimaryDark,
                         fontWeight: FontWeight.bold,
@@ -145,7 +266,7 @@ class _SafetyMapScreenState extends ConsumerState<SafetyMapScreen> {
                             style: ElevatedButton.styleFrom(backgroundColor: AppColors.safeGreen),
                             onPressed: () {
                               ScaffoldMessenger.of(context).showSnackBar(
-                                const SnackBar(content: Text('Starting Safe Route Navigation...')),
+                                const SnackBar(content: Text('Starting Safe Route Navigation along illuminated corridor...')),
                               );
                             },
                             icon: const Icon(Icons.navigation_rounded, size: 18),
@@ -154,7 +275,10 @@ class _SafetyMapScreenState extends ConsumerState<SafetyMapScreen> {
                         ),
                         const SizedBox(width: 12),
                         OutlinedButton(
-                          style: OutlinedButton.styleFrom(foregroundColor: Colors.white, side: const BorderSide(color: AppColors.gray600)),
+                          style: OutlinedButton.styleFrom(
+                            foregroundColor: Colors.white,
+                            side: const BorderSide(color: AppColors.gray600),
+                          ),
                           onPressed: () => context.push('/safety/nearby'),
                           child: const Text('NEARBY HELP'),
                         ),

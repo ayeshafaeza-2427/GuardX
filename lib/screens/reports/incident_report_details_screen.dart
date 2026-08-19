@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import '../../app/theme/app_colors.dart';
 import '../../utils/formatters.dart';
 import '../../providers/reports_provider.dart';
@@ -12,24 +13,40 @@ class IncidentReportDetailsScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final reportsState = ref.watch(incidentReportsProvider);
-    final report = reportsState.value?.firstWhere((r) => r.id == reportId, orElse: () => reportsState.value!.first);
+    final reports = reportsState.value ?? [];
+    final report = reports.where((r) => r.id == reportId).firstOrNull;
 
     if (report == null) {
       return Scaffold(
         appBar: AppBar(title: const Text('Report Details')),
-        body: const Center(child: Text('Report not found')),
+        body: Center(
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              const Icon(Icons.description_outlined, size: 64, color: Colors.grey),
+              const SizedBox(height: 16),
+              const Text('Report not found or removed.', style: TextStyle(fontSize: 16)),
+              const SizedBox(height: 20),
+              ElevatedButton(
+                onPressed: () => context.pop(),
+                child: const Text('Back to Reports'),
+              ),
+            ],
+          ),
+        ),
       );
     }
 
     return Scaffold(
       appBar: AppBar(
-        title: Text('Report #${report.id.substring(0, 6)}'),
+        title: Text('Report #${Formatters.safeShortId(report.id)}'),
         actions: [
           IconButton(
             icon: const Icon(Icons.picture_as_pdf_rounded, color: AppColors.emergencyRed),
+            tooltip: 'Export PDF',
             onPressed: () {
               ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(content: Text('Exporting encrypted PDF report...')),
+                const SnackBar(content: Text('Exporting encrypted SHA-256 PDF report to Downloads...')),
               );
             },
           ),

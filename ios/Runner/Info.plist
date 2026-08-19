@@ -5,7 +5,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
-	<string>SafeSphere AI</string>
+	<string>ResQ AI</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -13,7 +13,7 @@
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
 	<key>CFBundleName</key>
-	<string>safesphere_ai</string>
+	<string>resq_ai</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
@@ -29,15 +29,15 @@
 
 	<!-- Usage Descriptions for Privacy Permissions -->
 	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>SafeSphere AI requires your location to display danger zones, route guidance, and live emergency location sharing.</string>
+	<string>ResQ AI requires your location to display danger zones, route guidance, and live emergency location sharing.</string>
 	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
-	<string>SafeSphere AI requires background location to monitor active safety check-ins and emergency SOS tracking.</string>
+	<string>ResQ AI requires background location to monitor active safety check-ins and emergency SOS tracking.</string>
 	<key>NSMicrophoneUsageDescription</key>
-	<string>SafeSphere AI requires microphone access to record audio evidence during emergency triggers.</string>
+	<string>ResQ AI requires microphone access to record audio evidence during emergency triggers.</string>
 	<key>NSCameraUsageDescription</key>
-	<string>SafeSphere AI requires camera access to capture video evidence during active emergency events.</string>
+	<string>ResQ AI requires camera access to capture video evidence during active emergency events.</string>
 	<key>NSMotionUsageDescription</key>
-	<string>SafeSphere AI requires motion sensors for shake gesture SOS detection.</string>
+	<string>ResQ AI requires motion sensors for shake gesture SOS detection.</string>
 
 	<key>UISupportedInterfaceOrientations</key>
 	<array>

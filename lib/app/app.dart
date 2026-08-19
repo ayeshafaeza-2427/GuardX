@@ -5,8 +5,8 @@ import 'router.dart';
 import 'theme/app_theme.dart';
 import '../providers/settings_provider.dart';
 
-class SafeSphereApp extends ConsumerWidget {
-  const SafeSphereApp({super.key});
+class ResQApp extends ConsumerWidget {
+  const ResQApp({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -22,3 +22,5 @@ class SafeSphereApp extends ConsumerWidget {
     );
   }
 }
+
+typedef SafeSphereApp = ResQApp;

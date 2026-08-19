@@ -1,7 +1,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="ai.safesphere.app">
+    package="ai.resq.app">
 
-    <!-- Permissions required for SafeSphere AI Emergency & Monitoring Functions -->
+    <!-- Permissions required for ResQ AI Emergency & Monitoring Functions -->
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />

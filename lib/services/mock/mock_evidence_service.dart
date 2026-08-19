@@ -28,6 +28,17 @@ class MockEvidenceService implements EvidenceService {
 
   @override
   Future<List<Evidence>> getEvidenceForEvent(String eventId) async {
-    return _evidences;
+    return _evidences.where((e) => e.emergencyEventId == eventId).toList();
+  }
+
+  @override
+  Future<List<Evidence>> getAllEvidence() async {
+    return List.from(_evidences);
+  }
+
+  @override
+  Future<void> deleteEvidence(String evidenceId) async {
+    await Future.delayed(const Duration(milliseconds: 150));
+    _evidences.removeWhere((e) => e.id == evidenceId);
   }
 }
