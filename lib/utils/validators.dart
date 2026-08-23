@@ -47,6 +47,8 @@ class Validators {
     return null;
   }
 
+  static String? validateNotEmpty(String? value, String fieldName) => validateRequired(value, fieldName);
+
   static String? validatePositiveInteger(String? value, String fieldName) {
     if (value == null || value.trim().isEmpty) {
       return '$fieldName is required';

@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../models/evidence.dart';
+import '../services/interfaces/evidence_service.dart';
 import 'emergency_provider.dart';
 
 final evidenceListProvider =

@@ -70,7 +70,7 @@ class _AddContactScreenState extends ConsumerState<AddContactScreen> {
                 ),
                 const SizedBox(height: 16),
                 DropdownButtonFormField<String>(
-                  initialValue: _relationship,
+                  value: _relationship,
                   decoration: const InputDecoration(
                     labelText: 'Relationship',
                     prefixIcon: Icon(Icons.family_restroom_rounded),
