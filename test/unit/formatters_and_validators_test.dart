@@ -55,16 +55,16 @@ void main() {
     });
 
     test('validatePositiveInteger validates positive integers', () {
-      expect(Validators.validatePositiveInteger('15'), isNull);
-      expect(Validators.validatePositiveInteger('-5'), isNotNull);
-      expect(Validators.validatePositiveInteger('abc'), isNotNull);
-      expect(Validators.validatePositiveInteger('0'), isNotNull);
+      expect(Validators.validatePositiveInteger('15', 'Duration'), isNull);
+      expect(Validators.validatePositiveInteger('-5', 'Duration'), isNotNull);
+      expect(Validators.validatePositiveInteger('abc', 'Duration'), isNotNull);
+      expect(Validators.validatePositiveInteger('0', 'Duration'), isNotNull);
     });
 
     test('validateDurationMinutes bounds validation', () {
-      expect(Validators.validateDurationMinutes('30'), isNull);
-      expect(Validators.validateDurationMinutes('0'), isNotNull);
-      expect(Validators.validateDurationMinutes('2000'), isNotNull);
+      expect(Validators.validateDurationMinutes(30), isNull);
+      expect(Validators.validateDurationMinutes(0), isNotNull);
+      expect(Validators.validateDurationMinutes(2000), isNotNull);
     });
   });
 }

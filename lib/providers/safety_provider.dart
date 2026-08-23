@@ -16,8 +16,10 @@ final dangerZonesProvider = FutureProvider<List<DangerZone>>((ref) async {
 
 final contextRiskProvider = FutureProvider<Map<String, dynamic>>((ref) async {
   final service = ref.watch(aiServiceProvider);
-  final location =
-      await ref.watch(currentLocationProvider.future).catchError((_) => null);
+  LocationEvent? location;
+  try {
+    location = await ref.watch(currentLocationProvider.future);
+  } catch (_) {}
 
   return await service.evaluateContextRisk(
     latitude: location?.latitude ?? 28.6139,

@@ -47,7 +47,7 @@ class SafetyScoreScreen extends ConsumerWidget {
                     '$score',
                     style: TextStyle(
                         fontSize: 52,
-                        fontWeight: FontWeight.black,
+                        fontWeight: FontWeight.w900,
                         color: scoreColor),
                   ),
                   Text(

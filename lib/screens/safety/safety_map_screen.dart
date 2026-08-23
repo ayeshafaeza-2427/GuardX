@@ -3,8 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../app/theme/app_colors.dart';
 import '../../widgets/risk_badge.dart';
-import '../../providers/safety_provider.dart';
-import '../../models/danger_zone.dart';
 
 class SafetyMapScreen extends ConsumerStatefulWidget {
   const SafetyMapScreen({super.key});
@@ -81,9 +79,6 @@ class _SafetyMapScreenState extends ConsumerState<SafetyMapScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final dangerZonesAsync = ref.watch(dangerZonesProvider);
-    final safePlaces = ref.watch(safePlacesProvider);
-
     final showDangerZones =
         _selectedFilter == 'All' || _selectedFilter == 'Danger Zones';
     final showPolice = _selectedFilter == 'All' || _selectedFilter == 'Police';

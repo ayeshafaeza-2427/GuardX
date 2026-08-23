@@ -12,7 +12,6 @@ class TripMonitoringScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final tripsState = ref.watch(tripsProvider);
     final activeTrip = ref.watch(activeTripProvider);
 
     return Scaffold(

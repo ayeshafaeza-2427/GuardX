@@ -6,7 +6,6 @@ import '../../app/theme/app_colors.dart';
 import '../../providers/emergency_provider.dart';
 import '../../providers/location_provider.dart';
 import '../../providers/contacts_provider.dart';
-import '../../providers/evidence_provider.dart';
 
 class EmergencyActiveScreen extends ConsumerStatefulWidget {
   const EmergencyActiveScreen({super.key});

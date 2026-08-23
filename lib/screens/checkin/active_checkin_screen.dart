@@ -5,7 +5,6 @@ import 'package:go_router/go_router.dart';
 import '../../app/theme/app_colors.dart';
 import '../../widgets/primary_button.dart';
 import '../../providers/checkin_provider.dart';
-import '../../providers/emergency_provider.dart';
 import '../../utils/formatters.dart';
 
 class ActiveCheckInScreen extends ConsumerStatefulWidget {
@@ -131,7 +130,7 @@ class _ActiveCheckInScreenState extends ConsumerState<ActiveCheckInScreen> {
                         formattedTime,
                         style: TextStyle(
                           fontSize: 20,
-                          fontWeight: FontWeight.black,
+                          fontWeight: FontWeight.w900,
                           color: isExpired
                               ? AppColors.emergencyRed
                               : AppColors.warningAmber,

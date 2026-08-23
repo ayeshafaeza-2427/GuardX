@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import '../../app/theme/app_colors.dart';
 import '../../app/app_config.dart';
 
 class StealthModeScreen extends ConsumerStatefulWidget {

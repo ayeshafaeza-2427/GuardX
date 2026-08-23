@@ -46,8 +46,10 @@ class _EmergencyCountdownScreenState
   }
 
   void _activateSos() async {
-    final location =
-        await ref.read(currentLocationProvider.future).catchError((_) => null);
+    LocationEvent? location;
+    try {
+      location = await ref.read(currentLocationProvider.future);
+    } catch (_) {}
     final lat = location?.latitude ?? 28.6139;
     final lng = location?.longitude ?? 77.2090;
     final address = location?.address ?? 'Connaught Place, New Delhi';
@@ -117,7 +119,7 @@ class _EmergencyCountdownScreenState
                   height: 140,
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
-                    color: Colors.white.withOpacity(0.2),
+                    color: Colors.white.withValues(alpha: 0.2),
                   ),
                   child: Center(
                     child: Text(
@@ -125,7 +127,7 @@ class _EmergencyCountdownScreenState
                       style: const TextStyle(
                         color: Colors.white,
                         fontSize: 72,
-                        fontWeight: FontWeight.black,
+                        fontWeight: FontWeight.w900,
                       ),
                     ),
                   ),
