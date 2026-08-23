@@ -20,7 +20,8 @@ class SafetyStatusCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final statusColor = isSafe ? AppColors.safeGreen : AppColors.emergencyRed;
-    final statusBgColor = isSafe ? AppColors.safeGreenLight : AppColors.emergencyRedLight;
+    final statusBgColor =
+        isSafe ? AppColors.safeGreenLight : AppColors.emergencyRedLight;
 
     return Card(
       child: Padding(
@@ -31,7 +32,8 @@ class SafetyStatusCard extends StatelessWidget {
             Row(
               children: [
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                   decoration: BoxDecoration(
                     color: statusBgColor,
                     borderRadius: BorderRadius.circular(20),
@@ -61,7 +63,8 @@ class SafetyStatusCard extends StatelessWidget {
                   ),
                 ),
                 const Spacer(),
-                const Icon(Icons.shield_rounded, color: AppColors.safeGreen, size: 22),
+                const Icon(Icons.shield_rounded,
+                    color: AppColors.safeGreen, size: 22),
               ],
             ),
             const SizedBox(height: 12),
@@ -74,12 +77,14 @@ class SafetyStatusCard extends StatelessWidget {
             const SizedBox(height: 6),
             Row(
               children: [
-                const Icon(Icons.location_on_outlined, size: 16, color: AppColors.accentBlue),
+                const Icon(Icons.location_on_outlined,
+                    size: 16, color: AppColors.accentBlue),
                 const SizedBox(width: 4),
                 Expanded(
                   child: Text(
                     locationName,
-                    style: const TextStyle(color: AppColors.textSecondaryLight, fontSize: 13),
+                    style: const TextStyle(
+                        color: AppColors.textSecondaryLight, fontSize: 13),
                     overflow: TextOverflow.ellipsis,
                   ),
                 ),
@@ -99,7 +104,9 @@ class SafetyStatusCard extends StatelessWidget {
                 _buildMetricItem(
                   icon: Icons.battery_charging_full_rounded,
                   label: '$batteryLevel% Battery',
-                  color: batteryLevel < 20 ? AppColors.emergencyRed : AppColors.safeGreen,
+                  color: batteryLevel < 20
+                      ? AppColors.emergencyRed
+                      : AppColors.safeGreen,
                 ),
                 _buildMetricItem(
                   icon: Icons.wifi,
@@ -114,7 +121,8 @@ class SafetyStatusCard extends StatelessWidget {
     );
   }
 
-  Widget _buildMetricItem({required IconData icon, required String label, required Color color}) {
+  Widget _buildMetricItem(
+      {required IconData icon, required String label, required Color color}) {
     return Row(
       children: [
         Icon(icon, size: 16, color: color),

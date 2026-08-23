@@ -53,7 +53,8 @@ class UserModel {
         email: json['email'] ?? '',
         phone: json['phone'] ?? '',
         avatarUrl: json['avatarUrl'],
-        safetyScore: ((json['safetyScore'] as num?)?.toInt() ?? 85).clamp(0, 100),
+        safetyScore:
+            ((json['safetyScore'] as num?)?.toInt() ?? 85).clamp(0, 100),
         isGuardian: json['isGuardian'] ?? false,
       );
 }

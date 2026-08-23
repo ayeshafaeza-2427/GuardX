@@ -12,7 +12,8 @@ class SafetyScoreScreen extends ConsumerWidget {
 
     final score = riskState.value?['safetyScore'] as int? ?? 84;
     final riskLabel = riskState.value?['riskLabel'] as String? ?? 'Low Risk';
-    final recommendation = riskState.value?['recommendation'] as String? ?? 'Normal safe operating zone.';
+    final recommendation = riskState.value?['recommendation'] as String? ??
+        'Normal safe operating zone.';
 
     final Color scoreColor = score >= 75
         ? AppColors.safeGreen
@@ -20,7 +21,9 @@ class SafetyScoreScreen extends ConsumerWidget {
 
     final Color scoreBg = score >= 75
         ? AppColors.safeGreenLight
-        : (score >= 50 ? AppColors.warningAmberLight : AppColors.emergencyRedLight);
+        : (score >= 50
+            ? AppColors.warningAmberLight
+            : AppColors.emergencyRedLight);
 
     return Scaffold(
       appBar: AppBar(title: const Text('ResQ Safety & Risk Score')),
@@ -42,30 +45,42 @@ class SafetyScoreScreen extends ConsumerWidget {
                 children: [
                   Text(
                     '$score',
-                    style: TextStyle(fontSize: 52, fontWeight: FontWeight.black, color: scoreColor),
+                    style: TextStyle(
+                        fontSize: 52,
+                        fontWeight: FontWeight.black,
+                        color: scoreColor),
                   ),
                   Text(
                     'SAFETY SCORE',
-                    style: TextStyle(fontSize: 11, fontWeight: FontWeight.bold, color: scoreColor),
+                    style: TextStyle(
+                        fontSize: 11,
+                        fontWeight: FontWeight.bold,
+                        color: scoreColor),
                   ),
                 ],
               ),
             ),
             const SizedBox(height: 24),
             Text(
-              score >= 75 ? 'Safe Environment' : (score >= 50 ? 'Moderate Caution Advised' : 'High Risk Area'),
+              score >= 75
+                  ? 'Safe Environment'
+                  : (score >= 50
+                      ? 'Moderate Caution Advised'
+                      : 'High Risk Area'),
               style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 6),
             Text(
               recommendation,
               textAlign: TextAlign.center,
-              style: const TextStyle(color: AppColors.textSecondaryLight, fontSize: 13),
+              style: const TextStyle(
+                  color: AppColors.textSecondaryLight, fontSize: 13),
             ),
             const SizedBox(height: 28),
             const Align(
               alignment: Alignment.centerLeft,
-              child: Text('Contributing AI Factors', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
+              child: Text('Contributing AI Factors',
+                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
             ),
             const SizedBox(height: 12),
             riskState.when(
@@ -74,19 +89,25 @@ class SafetyScoreScreen extends ConsumerWidget {
                 if (factors.isEmpty) {
                   return const Card(
                     child: ListTile(
-                      leading: Icon(Icons.check_circle_outline, color: AppColors.safeGreen),
-                      title: Text('No active risk indicators detected in this sector.'),
+                      leading: Icon(Icons.check_circle_outline,
+                          color: AppColors.safeGreen),
+                      title: Text(
+                          'No active risk indicators detected in this sector.'),
                     ),
                   );
                 }
                 return Column(
-                  children: factors.map((f) => Card(
-                    margin: const EdgeInsets.only(bottom: 8),
-                    child: ListTile(
-                      leading: const Icon(Icons.info_outline_rounded, color: AppColors.accentBlue),
-                      title: Text(f, style: const TextStyle(fontSize: 14)),
-                    ),
-                  )).toList(),
+                  children: factors
+                      .map((f) => Card(
+                            margin: const EdgeInsets.only(bottom: 8),
+                            child: ListTile(
+                              leading: const Icon(Icons.info_outline_rounded,
+                                  color: AppColors.accentBlue),
+                              title:
+                                  Text(f, style: const TextStyle(fontSize: 14)),
+                            ),
+                          ))
+                      .toList(),
                 );
               },
               loading: () => const Center(child: CircularProgressIndicator()),

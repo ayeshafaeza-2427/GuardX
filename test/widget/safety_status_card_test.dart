@@ -3,7 +3,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:safesphere_ai/widgets/safety_status_card.dart';
 
 void main() {
-  testWidgets('SafetyStatusCard renders correctly in safe and alert modes', (WidgetTester tester) async {
+  testWidgets('SafetyStatusCard renders correctly in safe and alert modes',
+      (WidgetTester tester) async {
     await tester.pumpWidget(
       const MaterialApp(
         home: Scaffold(

@@ -29,7 +29,8 @@ class SettingsScreen extends ConsumerWidget {
               ),
               child: const Row(
                 children: [
-                  Icon(Icons.info_outline_rounded, color: AppColors.warningAmber),
+                  Icon(Icons.info_outline_rounded,
+                      color: AppColors.warningAmber),
                   SizedBox(width: 12),
                   Expanded(
                     child: Column(
@@ -37,7 +38,10 @@ class SettingsScreen extends ConsumerWidget {
                       children: [
                         Text(
                           'Demo Environment Active',
-                          style: TextStyle(fontWeight: FontWeight.bold, fontSize: 13, color: AppColors.warningAmber),
+                          style: TextStyle(
+                              fontWeight: FontWeight.bold,
+                              fontSize: 13,
+                              color: AppColors.warningAmber),
                         ),
                         Text(
                           'All emergency SMS and dispatch services operate safely in simulated mode.',
@@ -51,29 +55,37 @@ class SettingsScreen extends ConsumerWidget {
             ),
           const Padding(
             padding: EdgeInsets.fromLTRB(16, 16, 16, 8),
-            child: Text('EMERGENCY TRIGGERS', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 12, color: Colors.grey)),
+            child: Text('EMERGENCY TRIGGERS',
+                style: TextStyle(
+                    fontWeight: FontWeight.bold,
+                    fontSize: 12,
+                    color: Colors.grey)),
           ),
           SwitchListTile(
             title: const Text('Shake-based SOS'),
-            subtitle: const Text('Detect sudden vigorous device movement to trigger SOS countdown'),
+            subtitle: const Text(
+                'Detect sudden vigorous device movement to trigger SOS countdown'),
             value: settings.shakeSosEnabled,
             onChanged: notifier.toggleShakeSos,
           ),
           SwitchListTile(
             title: const Text('Voice Trigger ("Help", "SOS")'),
-            subtitle: const Text('Continuous local phrase detection for emergency trigger'),
+            subtitle: const Text(
+                'Continuous local phrase detection for emergency trigger'),
             value: settings.voiceTriggerEnabled,
             onChanged: notifier.toggleVoiceTrigger,
           ),
           SwitchListTile(
             title: const Text('Auto Evidence Collection'),
-            subtitle: const Text('Automatically record audio and log location when SOS activates'),
+            subtitle: const Text(
+                'Automatically record audio and log location when SOS activates'),
             value: settings.autoEvidenceEnabled,
             onChanged: notifier.toggleAutoEvidence,
           ),
           ListTile(
             title: const Text('SOS Countdown Duration'),
-            subtitle: Text('${settings.sosCountdownSeconds} seconds before broadcast'),
+            subtitle: Text(
+                '${settings.sosCountdownSeconds} seconds before broadcast'),
             trailing: DropdownButton<int>(
               value: settings.sosCountdownSeconds,
               underline: const SizedBox.shrink(),
@@ -90,7 +102,11 @@ class SettingsScreen extends ConsumerWidget {
           const Divider(),
           const Padding(
             padding: EdgeInsets.fromLTRB(16, 16, 16, 8),
-            child: Text('APPEARANCE & THEME', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 12, color: Colors.grey)),
+            child: Text('APPEARANCE & THEME',
+                style: TextStyle(
+                    fontWeight: FontWeight.bold,
+                    fontSize: 12,
+                    color: Colors.grey)),
           ),
           ListTile(
             title: const Text('App Theme'),
@@ -101,7 +117,8 @@ class SettingsScreen extends ConsumerWidget {
               value: themeMode,
               underline: const SizedBox.shrink(),
               items: const [
-                DropdownMenuItem(value: ThemeMode.system, child: Text('System')),
+                DropdownMenuItem(
+                    value: ThemeMode.system, child: Text('System')),
                 DropdownMenuItem(value: ThemeMode.light, child: Text('Light')),
                 DropdownMenuItem(value: ThemeMode.dark, child: Text('Dark')),
               ],
@@ -115,7 +132,11 @@ class SettingsScreen extends ConsumerWidget {
           const Divider(),
           const Padding(
             padding: EdgeInsets.fromLTRB(16, 16, 16, 8),
-            child: Text('PRIVACY & BATTERY', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 12, color: Colors.grey)),
+            child: Text('PRIVACY & BATTERY',
+                style: TextStyle(
+                    fontWeight: FontWeight.bold,
+                    fontSize: 12,
+                    color: Colors.grey)),
           ),
           ListTile(
             title: const Text('Permissions Center'),
@@ -125,13 +146,15 @@ class SettingsScreen extends ConsumerWidget {
           ),
           ListTile(
             title: const Text('Low Battery Safety Mode'),
-            subtitle: const Text('Configure power preservation during low charge'),
+            subtitle:
+                const Text('Configure power preservation during low charge'),
             trailing: const Icon(Icons.chevron_right_rounded),
             onTap: () => context.push('/settings/low-battery'),
           ),
           ListTile(
             title: const Text('Stealth Mode Setup'),
-            subtitle: const Text('Disguise application UI under a calculator mask'),
+            subtitle:
+                const Text('Disguise application UI under a calculator mask'),
             trailing: const Icon(Icons.chevron_right_rounded),
             onTap: () => context.push('/stealth'),
           ),

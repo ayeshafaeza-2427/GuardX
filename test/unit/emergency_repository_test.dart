@@ -34,7 +34,9 @@ void main() {
       );
     });
 
-    test('Trigger emergency online dispatches SMS and starts evidence recording', () async {
+    test(
+        'Trigger emergency online dispatches SMS and starts evidence recording',
+        () async {
       final event = await emergencyRepo.triggerEmergency(
         triggerType: 'manual',
         lat: 28.6139,
@@ -49,7 +51,8 @@ void main() {
       expect(pendingCount, equals(0));
     });
 
-    test('Trigger emergency offline queues event in OfflineQueueRepository', () async {
+    test('Trigger emergency offline queues event in OfflineQueueRepository',
+        () async {
       final event = await emergencyRepo.triggerEmergency(
         triggerType: 'shake',
         lat: 28.6139,
@@ -69,7 +72,9 @@ void main() {
       expect(remainingCount, equals(0));
     });
 
-    test('Resolve emergency generates incident report and stops evidence recording', () async {
+    test(
+        'Resolve emergency generates incident report and stops evidence recording',
+        () async {
       final event = await emergencyRepo.triggerEmergency(
         triggerType: 'manual',
         lat: 28.6139,

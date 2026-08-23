@@ -29,7 +29,8 @@ void main() {
       final event = EmergencyEvent.fromJson(json);
       expect(event.id, equals('evt_99'));
       expect(event.triggerType, equals('voice'));
-      expect(event.timestamp, isA<DateTime>()); // Recovered gracefully without crashing
+      expect(event.timestamp,
+          isA<DateTime>()); // Recovered gracefully without crashing
 
       final reEncoded = event.toJson();
       expect(reEncoded['id'], equals('evt_99'));

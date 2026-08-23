@@ -50,11 +50,13 @@ class NearbyHelpScreen extends StatelessWidget {
                   color: (place['color'] as Color).withValues(alpha: 0.12),
                   shape: BoxShape.circle,
                 ),
-                child: Icon(place['icon'] as IconData, color: place['color'] as Color),
+                child: Icon(place['icon'] as IconData,
+                    color: place['color'] as Color),
               ),
               title: Text(
                 place['title'] as String,
-                style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 15),
+                style:
+                    const TextStyle(fontWeight: FontWeight.bold, fontSize: 15),
               ),
               subtitle: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -62,11 +64,13 @@ class NearbyHelpScreen extends StatelessWidget {
                   const SizedBox(height: 4),
                   Text('${place['category']} • ${place['distance']} away'),
                   const SizedBox(height: 2),
-                  Text('Phone: ${place['phone']}', style: const TextStyle(color: AppColors.accentBlue)),
+                  Text('Phone: ${place['phone']}',
+                      style: const TextStyle(color: AppColors.accentBlue)),
                 ],
               ),
               trailing: IconButton(
-                icon: const Icon(Icons.phone_in_talk_rounded, color: AppColors.safeGreen),
+                icon: const Icon(Icons.phone_in_talk_rounded,
+                    color: AppColors.safeGreen),
                 onPressed: () {
                   ScaffoldMessenger.of(context).showSnackBar(
                     SnackBar(content: Text('Dialing ${place['title']}...')),

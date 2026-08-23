@@ -3,7 +3,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:safesphere_ai/widgets/sos_button.dart';
 
 void main() {
-  testWidgets('SosButton renders HOLD FOR SOS text', (WidgetTester tester) async {
+  testWidgets('SosButton renders HOLD FOR SOS text',
+      (WidgetTester tester) async {
     bool triggered = false;
 
     await tester.pumpWidget(

@@ -30,8 +30,10 @@ class HomeScreen extends ConsumerWidget {
 
     final userName = userState.value?.name ?? 'Ayesha';
     final contactsCount = contactsState.value?.length ?? 0;
-    final locationName = locationState.value?.address ?? 'Connaught Place, New Delhi';
-    final dynamicSafetyScore = riskState.value?['safetyScore'] as int? ?? (userState.value?.safetyScore ?? 84);
+    final locationName =
+        locationState.value?.address ?? 'Connaught Place, New Delhi';
+    final dynamicSafetyScore = riskState.value?['safetyScore'] as int? ??
+        (userState.value?.safetyScore ?? 84);
     final greeting = Formatters.getTimeOfDayGreeting();
 
     return Scaffold(
@@ -47,12 +49,14 @@ class HomeScreen extends ConsumerWidget {
               children: [
                 const Text(
                   'ResQ AI • Network Active',
-                  style: TextStyle(fontSize: 12, color: AppColors.textSecondaryLight),
+                  style: TextStyle(
+                      fontSize: 12, color: AppColors.textSecondaryLight),
                 ),
                 if (AppConfig.demoMode) ...[
                   const SizedBox(width: 6),
                   Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                     decoration: BoxDecoration(
                       color: AppColors.warningAmberLight,
                       borderRadius: BorderRadius.circular(6),
@@ -76,20 +80,26 @@ class HomeScreen extends ConsumerWidget {
             IconButton(
               icon: Badge(
                 label: Text('${emergencyState.pendingSyncCount}'),
-                child: const Icon(Icons.cloud_sync_rounded, color: AppColors.warningAmber),
+                child: const Icon(Icons.cloud_sync_rounded,
+                    color: AppColors.warningAmber),
               ),
               tooltip: 'Sync Offline Emergency Events',
               onPressed: () async {
-                final synced = await ref.read(activeEmergencyProvider.notifier).syncOfflineEvents();
+                final synced = await ref
+                    .read(activeEmergencyProvider.notifier)
+                    .syncOfflineEvents();
                 if (context.mounted) {
                   ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(content: Text('Synchronized $synced pending offline emergency event(s)!')),
+                    SnackBar(
+                        content: Text(
+                            'Synchronized $synced pending offline emergency event(s)!')),
                   );
                 }
               },
             ),
           IconButton(
-            icon: const Icon(Icons.shield_outlined, color: AppColors.emergencyRed),
+            icon: const Icon(Icons.shield_outlined,
+                color: AppColors.emergencyRed),
             onPressed: () => context.push('/stealth'),
             tooltip: 'Stealth Calculator Mask',
           ),
@@ -117,7 +127,8 @@ class HomeScreen extends ConsumerWidget {
                   ),
                   child: const Row(
                     children: [
-                      Icon(Icons.warning_amber_rounded, color: Colors.white, size: 28),
+                      Icon(Icons.warning_amber_rounded,
+                          color: Colors.white, size: 28),
                       SizedBox(width: 12),
                       Expanded(
                         child: Column(
@@ -125,11 +136,15 @@ class HomeScreen extends ConsumerWidget {
                           children: [
                             Text(
                               '🚨 ACTIVE EMERGENCY IN PROGRESS',
-                              style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 13),
+                              style: TextStyle(
+                                  color: Colors.white,
+                                  fontWeight: FontWeight.bold,
+                                  fontSize: 13),
                             ),
                             Text(
                               'Tap to open live response & dispatch panel',
-                              style: TextStyle(color: Colors.white70, fontSize: 12),
+                              style: TextStyle(
+                                  color: Colors.white70, fontSize: 12),
                             ),
                           ],
                         ),
@@ -154,7 +169,8 @@ class HomeScreen extends ConsumerWidget {
                   ),
                   child: Row(
                     children: [
-                      const Icon(Icons.timer_rounded, color: AppColors.warningAmber, size: 24),
+                      const Icon(Icons.timer_rounded,
+                          color: AppColors.warningAmber, size: 24),
                       const SizedBox(width: 12),
                       Expanded(
                         child: Column(
@@ -162,16 +178,20 @@ class HomeScreen extends ConsumerWidget {
                           children: [
                             Text(
                               'Active Check-In: ${activeCheckIn.destination}',
-                              style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13),
+                              style: const TextStyle(
+                                  fontWeight: FontWeight.bold, fontSize: 13),
                             ),
                             Text(
                               'ETA: ${Formatters.formatTime(activeCheckIn.expectedArrivalTime)} • Tap to manage',
-                              style: const TextStyle(fontSize: 12, color: AppColors.textSecondaryLight),
+                              style: const TextStyle(
+                                  fontSize: 12,
+                                  color: AppColors.textSecondaryLight),
                             ),
                           ],
                         ),
                       ),
-                      const Icon(Icons.chevron_right_rounded, color: AppColors.warningAmber),
+                      const Icon(Icons.chevron_right_rounded,
+                          color: AppColors.warningAmber),
                     ],
                   ),
                 ),
@@ -191,7 +211,8 @@ class HomeScreen extends ConsumerWidget {
                   ),
                   child: Row(
                     children: [
-                      const Icon(Icons.alt_route_rounded, color: AppColors.accentBlue, size: 24),
+                      const Icon(Icons.alt_route_rounded,
+                          color: AppColors.accentBlue, size: 24),
                       const SizedBox(width: 12),
                       Expanded(
                         child: Column(
@@ -199,16 +220,22 @@ class HomeScreen extends ConsumerWidget {
                           children: [
                             Text(
                               'Trip Monitoring Active: ${activeTrip.destination}',
-                              style: const TextStyle(fontWeight: FontWeight.bold, color: AppColors.accentBlue, fontSize: 13),
+                              style: const TextStyle(
+                                  fontWeight: FontWeight.bold,
+                                  color: AppColors.accentBlue,
+                                  fontSize: 13),
                             ),
                             Text(
                               'ETA: ${Formatters.formatTime(activeTrip.estimatedArrival)} • Tap to view diagnostics',
-                              style: const TextStyle(fontSize: 12, color: AppColors.textSecondaryLight),
+                              style: const TextStyle(
+                                  fontSize: 12,
+                                  color: AppColors.textSecondaryLight),
                             ),
                           ],
                         ),
                       ),
-                      const Icon(Icons.chevron_right_rounded, color: AppColors.accentBlue),
+                      const Icon(Icons.chevron_right_rounded,
+                          color: AppColors.accentBlue),
                     ],
                   ),
                 ),
@@ -249,7 +276,9 @@ class HomeScreen extends ConsumerWidget {
                   color: AppColors.accentBlue,
                   onTap: () {
                     ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(content: Text('Simulated live location shared with your trusted contacts!')),
+                      const SnackBar(
+                          content: Text(
+                              'Simulated live location shared with your trusted contacts!')),
                     );
                   },
                 ),
@@ -291,7 +320,8 @@ class HomeScreen extends ConsumerWidget {
                   padding: const EdgeInsets.all(16.0),
                   child: Row(
                     children: [
-                      const Icon(Icons.psychology_alt_rounded, color: AppColors.accentBlue, size: 28),
+                      const Icon(Icons.psychology_alt_rounded,
+                          color: AppColors.accentBlue, size: 28),
                       const SizedBox(width: 12),
                       Expanded(
                         child: Column(
@@ -299,12 +329,17 @@ class HomeScreen extends ConsumerWidget {
                           children: [
                             Text(
                               'AI Context Risk: ${data['riskLabel']}',
-                              style: const TextStyle(fontWeight: FontWeight.bold, color: AppColors.accentBlue, fontSize: 13),
+                              style: const TextStyle(
+                                  fontWeight: FontWeight.bold,
+                                  color: AppColors.accentBlue,
+                                  fontSize: 13),
                             ),
                             const SizedBox(height: 2),
                             Text(
                               data['recommendation'] ?? '',
-                              style: const TextStyle(fontSize: 12, color: AppColors.textPrimaryLight),
+                              style: const TextStyle(
+                                  fontSize: 12,
+                                  color: AppColors.textPrimaryLight),
                             ),
                           ],
                         ),

@@ -20,11 +20,15 @@ class IncidentReportsScreen extends ConsumerWidget {
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Icon(Icons.description_outlined, size: 64, color: Colors.grey),
+                    Icon(Icons.description_outlined,
+                        size: 64, color: Colors.grey),
                     SizedBox(height: 16),
-                    Text('No emergency incident reports generated.', style: TextStyle(fontSize: 16, color: Colors.grey)),
+                    Text('No emergency incident reports generated.',
+                        style: TextStyle(fontSize: 16, color: Colors.grey)),
                     SizedBox(height: 8),
-                    Text('Reports are generated when an SOS emergency is resolved.', style: TextStyle(fontSize: 13, color: Colors.grey)),
+                    Text(
+                        'Reports are generated when an SOS emergency is resolved.',
+                        style: TextStyle(fontSize: 13, color: Colors.grey)),
                   ],
                 ),
               )
@@ -43,11 +47,13 @@ class IncidentReportsScreen extends ConsumerWidget {
                           color: AppColors.safeGreenLight,
                           shape: BoxShape.circle,
                         ),
-                        child: const Icon(Icons.description_rounded, color: AppColors.safeGreen),
+                        child: const Icon(Icons.description_rounded,
+                            color: AppColors.safeGreen),
                       ),
                       title: Text(
                         'Incident Report #${Formatters.safeShortId(report.id)}',
-                        style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 15),
+                        style: const TextStyle(
+                            fontWeight: FontWeight.bold, fontSize: 15),
                       ),
                       subtitle: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -59,7 +65,9 @@ class IncidentReportsScreen extends ConsumerWidget {
                             report.summary,
                             maxLines: 2,
                             overflow: TextOverflow.ellipsis,
-                            style: const TextStyle(fontSize: 12, color: AppColors.textSecondaryLight),
+                            style: const TextStyle(
+                                fontSize: 12,
+                                color: AppColors.textSecondaryLight),
                           ),
                         ],
                       ),

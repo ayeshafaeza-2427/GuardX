@@ -34,13 +34,17 @@ class ProfileScreen extends ConsumerWidget {
                     backgroundColor: AppColors.accentBlueLight,
                     child: Text(
                       user?.name.substring(0, 1).toUpperCase() ?? 'A',
-                      style: const TextStyle(fontSize: 36, fontWeight: FontWeight.bold, color: AppColors.accentBlue),
+                      style: const TextStyle(
+                          fontSize: 36,
+                          fontWeight: FontWeight.bold,
+                          color: AppColors.accentBlue),
                     ),
                   ),
                   const SizedBox(height: 12),
                   Text(
                     user?.name ?? 'Ayesha Khan',
-                    style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
+                    style: const TextStyle(
+                        fontSize: 22, fontWeight: FontWeight.bold),
                   ),
                   const SizedBox(height: 4),
                   Text(
@@ -124,8 +128,11 @@ class ProfileScreen extends ConsumerWidget {
       child: ListTile(
         onTap: onTap,
         leading: Icon(icon, color: AppColors.accentBlue),
-        title: Text(title, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 15)),
-        subtitle: Text(subtitle, style: const TextStyle(fontSize: 12, color: AppColors.textSecondaryLight)),
+        title: Text(title,
+            style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 15)),
+        subtitle: Text(subtitle,
+            style: const TextStyle(
+                fontSize: 12, color: AppColors.textSecondaryLight)),
         trailing: const Icon(Icons.chevron_right_rounded),
       ),
     );

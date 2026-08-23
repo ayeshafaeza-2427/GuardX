@@ -22,11 +22,15 @@ class EmergencyContactCard extends StatelessWidget {
         onTap: onTap,
         contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
         leading: CircleAvatar(
-          backgroundColor: contact.isPrimary ? AppColors.emergencyRedLight : AppColors.accentBlueLight,
+          backgroundColor: contact.isPrimary
+              ? AppColors.emergencyRedLight
+              : AppColors.accentBlueLight,
           child: Text(
             contact.name.substring(0, 1).toUpperCase(),
             style: TextStyle(
-              color: contact.isPrimary ? AppColors.emergencyRed : AppColors.accentBlue,
+              color: contact.isPrimary
+                  ? AppColors.emergencyRed
+                  : AppColors.accentBlue,
               fontWeight: FontWeight.bold,
             ),
           ),
@@ -47,7 +51,10 @@ class EmergencyContactCard extends StatelessWidget {
                 ),
                 child: const Text(
                   'PRIMARY',
-                  style: TextStyle(color: Colors.white, fontSize: 10, fontWeight: FontWeight.bold),
+                  style: TextStyle(
+                      color: Colors.white,
+                      fontSize: 10,
+                      fontWeight: FontWeight.bold),
                 ),
               ),
             ],
@@ -55,10 +62,12 @@ class EmergencyContactCard extends StatelessWidget {
         ),
         subtitle: Text(
           '${contact.relationship} • ${contact.phone}',
-          style: const TextStyle(fontSize: 13, color: AppColors.textSecondaryLight),
+          style: const TextStyle(
+              fontSize: 13, color: AppColors.textSecondaryLight),
         ),
         trailing: IconButton(
-          icon: const Icon(Icons.send_to_mobile_rounded, color: AppColors.accentBlue),
+          icon: const Icon(Icons.send_to_mobile_rounded,
+              color: AppColors.accentBlue),
           tooltip: 'Test Emergency SMS',
           onPressed: onTestAlert,
         ),

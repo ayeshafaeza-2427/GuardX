@@ -18,9 +18,14 @@ void main() {
     });
 
     test('formatDuration formats positive and negative durations', () {
-      expect(Formatters.formatDuration(const Duration(minutes: 5, seconds: 30)), equals('05:30'));
-      expect(Formatters.formatDuration(const Duration(hours: 1, minutes: 2, seconds: 3)), equals('01:02:03'));
-      expect(Formatters.formatDuration(const Duration(seconds: -10)), equals('00:00'));
+      expect(Formatters.formatDuration(const Duration(minutes: 5, seconds: 30)),
+          equals('05:30'));
+      expect(
+          Formatters.formatDuration(
+              const Duration(hours: 1, minutes: 2, seconds: 3)),
+          equals('01:02:03'));
+      expect(Formatters.formatDuration(const Duration(seconds: -10)),
+          equals('00:00'));
     });
 
     test('getTimeOfDayGreeting returns valid time-appropriate greeting', () {

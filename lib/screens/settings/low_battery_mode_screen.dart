@@ -24,15 +24,21 @@ class LowBatteryModeScreen extends ConsumerWidget {
                 padding: EdgeInsets.all(16.0),
                 child: Row(
                   children: [
-                    Icon(Icons.battery_alert_rounded, color: AppColors.warningAmber, size: 36),
+                    Icon(Icons.battery_alert_rounded,
+                        color: AppColors.warningAmber, size: 36),
                     SizedBox(width: 12),
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text('Low Battery Preservation Active', style: TextStyle(fontWeight: FontWeight.bold, color: AppColors.warningAmber)),
+                          Text('Low Battery Preservation Active',
+                              style: TextStyle(
+                                  fontWeight: FontWeight.bold,
+                                  color: AppColors.warningAmber)),
                           SizedBox(height: 2),
-                          Text('Minimizes background animations and adjusts GPS polling to conserve battery while maintaining SOS triggers.', style: TextStyle(fontSize: 12)),
+                          Text(
+                              'Minimizes background animations and adjusts GPS polling to conserve battery while maintaining SOS triggers.',
+                              style: TextStyle(fontSize: 12)),
                         ],
                       ),
                     ),
@@ -43,7 +49,8 @@ class LowBatteryModeScreen extends ConsumerWidget {
             const SizedBox(height: 24),
             SwitchListTile(
               title: const Text('Enable Low Battery Mode'),
-              subtitle: const Text('Automatically activate when battery drops below 20%'),
+              subtitle: const Text(
+                  'Automatically activate when battery drops below 20%'),
               value: settings.lowBatteryModeEnabled,
               onChanged: notifier.toggleLowBatteryMode,
             ),

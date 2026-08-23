@@ -2,9 +2,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../models/trip.dart';
 import '../repositories/safety_repository.dart';
 
-final safetyRepositoryProvider = Provider<SafetyRepository>((ref) => SafetyRepository());
+final safetyRepositoryProvider =
+    Provider<SafetyRepository>((ref) => SafetyRepository());
 
-final tripsProvider = StateNotifierProvider<TripsNotifier, AsyncValue<List<Trip>>>((ref) {
+final tripsProvider =
+    StateNotifierProvider<TripsNotifier, AsyncValue<List<Trip>>>((ref) {
   return TripsNotifier(ref.watch(safetyRepositoryProvider));
 });
 
@@ -81,7 +83,8 @@ class TripsNotifier extends StateNotifier<AsyncValue<List<Trip>>> {
     final currentList = state.value ?? [];
     final item = currentList.where((t) => t.id == tripId).firstOrNull;
     if (item != null) {
-      final updated = item.copyWith(unusualStopDetected: !item.unusualStopDetected);
+      final updated =
+          item.copyWith(unusualStopDetected: !item.unusualStopDetected);
       await _repository.updateTrip(updated);
       await loadTrips();
     }

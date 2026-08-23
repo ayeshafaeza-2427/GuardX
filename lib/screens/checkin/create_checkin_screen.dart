@@ -11,12 +11,14 @@ class CreateCheckInScreen extends ConsumerStatefulWidget {
   const CreateCheckInScreen({super.key});
 
   @override
-  ConsumerState<CreateCheckInScreen> createState() => _CreateCheckInScreenState();
+  ConsumerState<CreateCheckInScreen> createState() =>
+      _CreateCheckInScreenState();
 }
 
 class _CreateCheckInScreenState extends ConsumerState<CreateCheckInScreen> {
   final _formKey = GlobalKey<FormState>();
-  final _destinationController = TextEditingController(text: 'Campus Library to Hostel B');
+  final _destinationController =
+      TextEditingController(text: 'Campus Library to Hostel B');
   int _minutesETA = 30;
   String? _selectedContactId;
 
@@ -24,8 +26,9 @@ class _CreateCheckInScreenState extends ConsumerState<CreateCheckInScreen> {
     if (!(_formKey.currentState?.validate() ?? false)) return;
 
     final contacts = ref.read(contactsProvider).value ?? [];
-    final selectedContact = contacts.where((c) => c.id == _selectedContactId).firstOrNull ??
-        contacts.firstOrNull;
+    final selectedContact =
+        contacts.where((c) => c.id == _selectedContactId).firstOrNull ??
+            contacts.firstOrNull;
 
     final contactName = selectedContact?.name ?? 'Mom (Fatima)';
     final contactPhone = selectedContact?.phone ?? '+91 98765 11111';
@@ -52,7 +55,9 @@ class _CreateCheckInScreenState extends ConsumerState<CreateCheckInScreen> {
     final contacts = contactsState.value ?? [];
 
     if (_selectedContactId == null && contacts.isNotEmpty) {
-      _selectedContactId = contacts.firstWhere((c) => c.isPrimary, orElse: () => contacts.first).id;
+      _selectedContactId = contacts
+          .firstWhere((c) => c.isPrimary, orElse: () => contacts.first)
+          .id;
     }
 
     return Scaffold(
@@ -66,7 +71,8 @@ class _CreateCheckInScreenState extends ConsumerState<CreateCheckInScreen> {
             children: [
               TextFormField(
                 controller: _destinationController,
-                validator: (val) => Validators.validateNotEmpty(val, 'Destination'),
+                validator: (val) =>
+                    Validators.validateNotEmpty(val, 'Destination'),
                 decoration: const InputDecoration(
                   labelText: 'Destination / Activity Description',
                   hintText: 'e.g. Walking from Metro to Hostel',
@@ -74,7 +80,8 @@ class _CreateCheckInScreenState extends ConsumerState<CreateCheckInScreen> {
                 ),
               ),
               const SizedBox(height: 24),
-              const Text('Expected Duration (ETA)', style: TextStyle(fontWeight: FontWeight.bold)),
+              const Text('Expected Duration (ETA)',
+                  style: TextStyle(fontWeight: FontWeight.bold)),
               const SizedBox(height: 12),
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceEvenly,
@@ -88,10 +95,13 @@ class _CreateCheckInScreenState extends ConsumerState<CreateCheckInScreen> {
                 }).toList(),
               ),
               const SizedBox(height: 24),
-              const Text('Notify Contact on Missed Check-In', style: TextStyle(fontWeight: FontWeight.bold)),
+              const Text('Notify Contact on Missed Check-In',
+                  style: TextStyle(fontWeight: FontWeight.bold)),
               const SizedBox(height: 12),
               if (contacts.isEmpty)
-                const Text('No contacts saved. A default contact will be notified.', style: TextStyle(color: Colors.grey))
+                const Text(
+                    'No contacts saved. A default contact will be notified.',
+                    style: TextStyle(color: Colors.grey))
               else
                 DropdownButtonFormField<String>(
                   value: _selectedContactId,

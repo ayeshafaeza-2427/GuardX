@@ -17,17 +17,20 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   final List<Map<String, String>> _pages = [
     {
       'title': 'Your Safety Network',
-      'subtitle': 'Connect instantly with trusted contacts and broadcast real-time emergency alerts when every second counts.',
+      'subtitle':
+          'Connect instantly with trusted contacts and broadcast real-time emergency alerts when every second counts.',
       'icon': 'people',
     },
     {
       'title': 'Stay Connected',
-      'subtitle': 'Share live location streams, explore safety maps, and receive community guardian assistance nearby.',
+      'subtitle':
+          'Share live location streams, explore safety maps, and receive community guardian assistance nearby.',
       'icon': 'location',
     },
     {
       'title': 'Help, Even When Things Go Wrong',
-      'subtitle': 'Offline event queueing, SMS fallback, shake/voice sensors, and evidence recording protect you anywhere.',
+      'subtitle':
+          'Offline event queueing, SMS fallback, shake/voice sensors, and evidence recording protect you anywhere.',
       'icon': 'shield',
     },
   ];
@@ -42,7 +45,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               alignment: Alignment.topRight,
               child: TextButton(
                 onPressed: () => context.go('/login'),
-                child: const Text('Skip', style: TextStyle(color: AppColors.gray600, fontSize: 15)),
+                child: const Text('Skip',
+                    style: TextStyle(color: AppColors.gray600, fontSize: 15)),
               ),
             ),
             Expanded(
@@ -67,7 +71,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                           child: Icon(
                             index == 0
                                 ? Icons.people_alt_rounded
-                                : (index == 1 ? Icons.location_on_rounded : Icons.shield_rounded),
+                                : (index == 1
+                                    ? Icons.location_on_rounded
+                                    : Icons.shield_rounded),
                             size: 70,
                             color: AppColors.emergencyRed,
                           ),
@@ -107,7 +113,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   width: _currentPage == index ? 24 : 8,
                   height: 8,
                   decoration: BoxDecoration(
-                    color: _currentPage == index ? AppColors.emergencyRed : AppColors.gray300,
+                    color: _currentPage == index
+                        ? AppColors.emergencyRed
+                        : AppColors.gray300,
                     borderRadius: BorderRadius.circular(4),
                   ),
                 ),
@@ -115,9 +123,11 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             ),
             const SizedBox(height: 32),
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 16),
+              padding:
+                  const EdgeInsets.symmetric(horizontal: 24.0, vertical: 16),
               child: PrimaryButton(
-                text: _currentPage == _pages.length - 1 ? 'Get Started' : 'Next',
+                text:
+                    _currentPage == _pages.length - 1 ? 'Get Started' : 'Next',
                 onPressed: () {
                   if (_currentPage < _pages.length - 1) {
                     _controller.nextPage(

@@ -11,12 +11,15 @@ class FirebaseAuthService implements AuthService {
 
   @override
   Future<UserModel> login(String email, String password) async {
-    throw UnimplementedError('Configure FIREBASE_PROJECT_ID in .env to use production Firebase Auth.');
+    throw UnimplementedError(
+        'Configure FIREBASE_PROJECT_ID in .env to use production Firebase Auth.');
   }
 
   @override
-  Future<UserModel> signup(String name, String email, String phone, String password) async {
-    throw UnimplementedError('Configure FIREBASE_PROJECT_ID in .env to use production Firebase Auth.');
+  Future<UserModel> signup(
+      String name, String email, String phone, String password) async {
+    throw UnimplementedError(
+        'Configure FIREBASE_PROJECT_ID in .env to use production Firebase Auth.');
   }
 
   @override

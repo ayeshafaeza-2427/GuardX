@@ -34,7 +34,8 @@ class UserRepository {
     return _cachedUser;
   }
 
-  Future<UserModel> updateProfile({required String name, required String phone}) async {
+  Future<UserModel> updateProfile(
+      {required String name, required String phone}) async {
     final currentUser = await getCurrentUser() ?? MockData.defaultUser;
     final updated = currentUser.copyWith(name: name, phone: phone);
     _cachedUser = updated;
@@ -94,7 +95,8 @@ class UserRepository {
       if (contact.isPrimary) {
         for (int i = 0; i < contacts.length; i++) {
           if (i != index && contacts[i].isPrimary) {
-            contacts[i] = contacts[i].copyWith(isPrimary: false, priority: 'P2');
+            contacts[i] =
+                contacts[i].copyWith(isPrimary: false, priority: 'P2');
           }
         }
       }

@@ -4,7 +4,8 @@ class Trip {
   final String destination;
   final DateTime startTime;
   final DateTime estimatedArrival;
-  final String status; // active, completed, deviation_warning, emergency, cancelled
+  final String
+      status; // active, completed, deviation_warning, emergency, cancelled
   final bool routeDeviationDetected;
   final bool unusualStopDetected;
 
@@ -42,7 +43,8 @@ class Trip {
       startTime: startTime ?? this.startTime,
       estimatedArrival: estimatedArrival ?? this.estimatedArrival,
       status: status ?? this.status,
-      routeDeviationDetected: routeDeviationDetected ?? this.routeDeviationDetected,
+      routeDeviationDetected:
+          routeDeviationDetected ?? this.routeDeviationDetected,
       unusualStopDetected: unusualStopDetected ?? this.unusualStopDetected,
     );
   }

@@ -13,10 +13,12 @@ class EmergencyCountdownScreen extends ConsumerStatefulWidget {
   const EmergencyCountdownScreen({super.key, this.triggerType = 'manual'});
 
   @override
-  ConsumerState<EmergencyCountdownScreen> createState() => _EmergencyCountdownScreenState();
+  ConsumerState<EmergencyCountdownScreen> createState() =>
+      _EmergencyCountdownScreenState();
 }
 
-class _EmergencyCountdownScreenState extends ConsumerState<EmergencyCountdownScreen> {
+class _EmergencyCountdownScreenState
+    extends ConsumerState<EmergencyCountdownScreen> {
   late int _secondsRemaining;
   Timer? _timer;
   bool _isDispatched = false;
@@ -44,7 +46,8 @@ class _EmergencyCountdownScreenState extends ConsumerState<EmergencyCountdownScr
   }
 
   void _activateSos() async {
-    final location = await ref.read(currentLocationProvider.future).catchError((_) => null);
+    final location =
+        await ref.read(currentLocationProvider.future).catchError((_) => null);
     final lat = location?.latitude ?? 28.6139;
     final lng = location?.longitude ?? 77.2090;
     final address = location?.address ?? 'Connaught Place, New Delhi';
@@ -90,7 +93,8 @@ class _EmergencyCountdownScreenState extends ConsumerState<EmergencyCountdownScr
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                const Icon(Icons.warning_amber_rounded, color: Colors.white, size: 80),
+                const Icon(Icons.warning_amber_rounded,
+                    color: Colors.white, size: 80),
                 const SizedBox(height: 24),
                 const Text(
                   'EMERGENCY ACTIVATING',
@@ -134,12 +138,16 @@ class _EmergencyCountdownScreenState extends ConsumerState<EmergencyCountdownScr
                     style: OutlinedButton.styleFrom(
                       foregroundColor: Colors.white,
                       side: const BorderSide(color: Colors.white, width: 2),
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                      shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(16)),
                     ),
                     onPressed: _onCancel,
                     child: const Text(
                       'CANCEL SOS',
-                      style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, letterSpacing: 1),
+                      style: TextStyle(
+                          fontSize: 18,
+                          fontWeight: FontWeight.bold,
+                          letterSpacing: 1),
                     ),
                   ),
                 ),

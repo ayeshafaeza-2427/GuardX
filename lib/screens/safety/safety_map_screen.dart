@@ -16,11 +16,13 @@ class SafetyMapScreen extends ConsumerStatefulWidget {
 class _SafetyMapScreenState extends ConsumerState<SafetyMapScreen> {
   String _selectedFilter = 'All';
 
-  void _showZoneDetails(BuildContext context, String title, String category, String description, String risk) {
+  void _showZoneDetails(BuildContext context, String title, String category,
+      String description, String risk) {
     showModalBottomSheet(
       context: context,
       backgroundColor: AppColors.darkSurface,
-      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(20))),
+      shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.vertical(top: Radius.circular(20))),
       builder: (ctx) => Padding(
         padding: const EdgeInsets.all(24.0),
         child: Column(
@@ -32,28 +34,39 @@ class _SafetyMapScreenState extends ConsumerState<SafetyMapScreen> {
                 Expanded(
                   child: Text(
                     title,
-                    style: const TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold),
+                    style: const TextStyle(
+                        color: Colors.white,
+                        fontSize: 18,
+                        fontWeight: FontWeight.bold),
                   ),
                 ),
                 RiskBadge(riskLevel: risk),
               ],
             ),
             const SizedBox(height: 8),
-            Text(category, style: const TextStyle(color: AppColors.accentBlue, fontWeight: FontWeight.bold, fontSize: 13)),
+            Text(category,
+                style: const TextStyle(
+                    color: AppColors.accentBlue,
+                    fontWeight: FontWeight.bold,
+                    fontSize: 13)),
             const SizedBox(height: 12),
-            Text(description, style: const TextStyle(color: AppColors.gray300, fontSize: 14)),
+            Text(description,
+                style: const TextStyle(color: AppColors.gray300, fontSize: 14)),
             const SizedBox(height: 24),
             Row(
               children: [
                 Expanded(
                   child: ElevatedButton.icon(
-                    style: ElevatedButton.styleFrom(backgroundColor: AppColors.accentBlue),
+                    style: ElevatedButton.styleFrom(
+                        backgroundColor: AppColors.accentBlue),
                     icon: const Icon(Icons.alt_route_rounded),
                     label: const Text('Reroute Around Area'),
                     onPressed: () {
                       Navigator.pop(ctx);
                       ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(content: Text('Optimal safe avoidance detour calculated!')),
+                        const SnackBar(
+                            content: Text(
+                                'Optimal safe avoidance detour calculated!')),
                       );
                     },
                   ),
@@ -71,20 +84,25 @@ class _SafetyMapScreenState extends ConsumerState<SafetyMapScreen> {
     final dangerZonesAsync = ref.watch(dangerZonesProvider);
     final safePlaces = ref.watch(safePlacesProvider);
 
-    final showDangerZones = _selectedFilter == 'All' || _selectedFilter == 'Danger Zones';
+    final showDangerZones =
+        _selectedFilter == 'All' || _selectedFilter == 'Danger Zones';
     final showPolice = _selectedFilter == 'All' || _selectedFilter == 'Police';
-    final showSafePlaces = _selectedFilter == 'All' || _selectedFilter == 'Safe Zones' || _selectedFilter == 'Hospitals';
+    final showSafePlaces = _selectedFilter == 'All' ||
+        _selectedFilter == 'Safe Zones' ||
+        _selectedFilter == 'Hospitals';
 
     return Scaffold(
       appBar: AppBar(
         title: const Text('Safety & Danger Map'),
         actions: [
           IconButton(
-            icon: const Icon(Icons.my_location_rounded, color: AppColors.accentBlue),
+            icon: const Icon(Icons.my_location_rounded,
+                color: AppColors.accentBlue),
             tooltip: 'Center Location',
             onPressed: () {
               ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(content: Text('Map centered on current GPS location')),
+                const SnackBar(
+                    content: Text('Map centered on current GPS location')),
               );
             },
           ),
@@ -108,8 +126,13 @@ class _SafetyMapScreenState extends ConsumerState<SafetyMapScreen> {
                   left: 170,
                   child: Column(
                     children: [
-                      Icon(Icons.location_on_rounded, color: AppColors.accentBlue, size: 36),
-                      Text('You', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 11)),
+                      Icon(Icons.location_on_rounded,
+                          color: AppColors.accentBlue, size: 36),
+                      Text('You',
+                          style: TextStyle(
+                              color: Colors.white,
+                              fontWeight: FontWeight.bold,
+                              fontSize: 11)),
                     ],
                   ),
                 ),
@@ -128,8 +151,13 @@ class _SafetyMapScreenState extends ConsumerState<SafetyMapScreen> {
                       ),
                       child: const Column(
                         children: [
-                          Icon(Icons.warning_amber_rounded, color: AppColors.emergencyRed, size: 34),
-                          Text('High Risk', style: TextStyle(color: AppColors.emergencyRed, fontSize: 10, fontWeight: FontWeight.bold)),
+                          Icon(Icons.warning_amber_rounded,
+                              color: AppColors.emergencyRed, size: 34),
+                          Text('High Risk',
+                              style: TextStyle(
+                                  color: AppColors.emergencyRed,
+                                  fontSize: 10,
+                                  fontWeight: FontWeight.bold)),
                         ],
                       ),
                     ),
@@ -149,8 +177,13 @@ class _SafetyMapScreenState extends ConsumerState<SafetyMapScreen> {
                       ),
                       child: const Column(
                         children: [
-                          Icon(Icons.warning_rounded, color: AppColors.warningAmber, size: 30),
-                          Text('Moderate', style: TextStyle(color: AppColors.warningAmber, fontSize: 10, fontWeight: FontWeight.bold)),
+                          Icon(Icons.warning_rounded,
+                              color: AppColors.warningAmber, size: 30),
+                          Text('Moderate',
+                              style: TextStyle(
+                                  color: AppColors.warningAmber,
+                                  fontSize: 10,
+                                  fontWeight: FontWeight.bold)),
                         ],
                       ),
                     ),
@@ -170,8 +203,13 @@ class _SafetyMapScreenState extends ConsumerState<SafetyMapScreen> {
                       ),
                       child: const Column(
                         children: [
-                          Icon(Icons.local_police_rounded, color: AppColors.safeGreen, size: 32),
-                          Text('Police Stn', style: TextStyle(color: Colors.white, fontSize: 10, fontWeight: FontWeight.bold)),
+                          Icon(Icons.local_police_rounded,
+                              color: AppColors.safeGreen, size: 32),
+                          Text('Police Stn',
+                              style: TextStyle(
+                                  color: Colors.white,
+                                  fontSize: 10,
+                                  fontWeight: FontWeight.bold)),
                         ],
                       ),
                     ),
@@ -191,8 +229,13 @@ class _SafetyMapScreenState extends ConsumerState<SafetyMapScreen> {
                       ),
                       child: const Column(
                         children: [
-                          Icon(Icons.local_pharmacy_rounded, color: AppColors.safeGreen, size: 30),
-                          Text('Safe Haven', style: TextStyle(color: Colors.white, fontSize: 10, fontWeight: FontWeight.bold)),
+                          Icon(Icons.local_pharmacy_rounded,
+                              color: AppColors.safeGreen, size: 30),
+                          Text('Safe Haven',
+                              style: TextStyle(
+                                  color: Colors.white,
+                                  fontSize: 10,
+                                  fontWeight: FontWeight.bold)),
                         ],
                       ),
                     ),
@@ -208,7 +251,13 @@ class _SafetyMapScreenState extends ConsumerState<SafetyMapScreen> {
             child: SingleChildScrollView(
               scrollDirection: Axis.horizontal,
               child: Row(
-                children: ['All', 'Danger Zones', 'Safe Zones', 'Police', 'Hospitals'].map((filter) {
+                children: [
+                  'All',
+                  'Danger Zones',
+                  'Safe Zones',
+                  'Police',
+                  'Hospitals'
+                ].map((filter) {
                   final isSelected = _selectedFilter == filter;
                   return Padding(
                     padding: const EdgeInsets.only(right: 8.0),
@@ -217,11 +266,14 @@ class _SafetyMapScreenState extends ConsumerState<SafetyMapScreen> {
                       selected: isSelected,
                       selectedColor: AppColors.accentBlue,
                       labelStyle: TextStyle(
-                        color: isSelected ? Colors.white : AppColors.textPrimaryDark,
+                        color: isSelected
+                            ? Colors.white
+                            : AppColors.textPrimaryDark,
                         fontWeight: FontWeight.bold,
                         fontSize: 12,
                       ),
-                      onSelected: (val) => setState(() => _selectedFilter = filter),
+                      onSelected: (val) =>
+                          setState(() => _selectedFilter = filter),
                     ),
                   );
                 }).toList(),
@@ -243,11 +295,15 @@ class _SafetyMapScreenState extends ConsumerState<SafetyMapScreen> {
                   children: [
                     const Row(
                       children: [
-                        Icon(Icons.alt_route_rounded, color: AppColors.safeGreen),
+                        Icon(Icons.alt_route_rounded,
+                            color: AppColors.safeGreen),
                         SizedBox(width: 8),
                         Text(
                           'Smart Safe Escape Route',
-                          style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 15),
+                          style: TextStyle(
+                              color: Colors.white,
+                              fontWeight: FontWeight.bold,
+                              fontSize: 15),
                         ),
                         Spacer(),
                         RiskBadge(riskLevel: 'Safe'),
@@ -263,13 +319,17 @@ class _SafetyMapScreenState extends ConsumerState<SafetyMapScreen> {
                       children: [
                         Expanded(
                           child: ElevatedButton.icon(
-                            style: ElevatedButton.styleFrom(backgroundColor: AppColors.safeGreen),
+                            style: ElevatedButton.styleFrom(
+                                backgroundColor: AppColors.safeGreen),
                             onPressed: () {
                               ScaffoldMessenger.of(context).showSnackBar(
-                                const SnackBar(content: Text('Starting Safe Route Navigation along illuminated corridor...')),
+                                const SnackBar(
+                                    content: Text(
+                                        'Starting Safe Route Navigation along illuminated corridor...')),
                               );
                             },
-                            icon: const Icon(Icons.navigation_rounded, size: 18),
+                            icon:
+                                const Icon(Icons.navigation_rounded, size: 18),
                             label: const Text('START ROUTE'),
                           ),
                         ),
@@ -313,8 +373,10 @@ class MockMapPainter extends CustomPainter {
       ..color = Colors.white.withOpacity(0.12)
       ..strokeWidth = 12;
 
-    canvas.drawLine(Offset(0, size.height * 0.4), Offset(size.width, size.height * 0.4), roadPaint);
-    canvas.drawLine(Offset(size.width * 0.5, 0), Offset(size.width * 0.5, size.height), roadPaint);
+    canvas.drawLine(Offset(0, size.height * 0.4),
+        Offset(size.width, size.height * 0.4), roadPaint);
+    canvas.drawLine(Offset(size.width * 0.5, 0),
+        Offset(size.width * 0.5, size.height), roadPaint);
   }
 
   @override

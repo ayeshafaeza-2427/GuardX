@@ -12,7 +12,8 @@ class EmergencyActiveScreen extends ConsumerStatefulWidget {
   const EmergencyActiveScreen({super.key});
 
   @override
-  ConsumerState<EmergencyActiveScreen> createState() => _EmergencyActiveScreenState();
+  ConsumerState<EmergencyActiveScreen> createState() =>
+      _EmergencyActiveScreenState();
 }
 
 class _EmergencyActiveScreenState extends ConsumerState<EmergencyActiveScreen> {
@@ -60,7 +61,8 @@ class _EmergencyActiveScreenState extends ConsumerState<EmergencyActiveScreen> {
             child: const Text('NO, KEEP ACTIVE'),
           ),
           ElevatedButton(
-            style: ElevatedButton.styleFrom(backgroundColor: AppColors.safeGreen),
+            style:
+                ElevatedButton.styleFrom(backgroundColor: AppColors.safeGreen),
             onPressed: () async {
               Navigator.pop(ctx);
               await ref.read(activeEmergencyProvider.notifier).resolveSos(
@@ -86,7 +88,8 @@ class _EmergencyActiveScreenState extends ConsumerState<EmergencyActiveScreen> {
     final locationState = ref.watch(currentLocationProvider);
     final contactsState = ref.watch(contactsProvider);
 
-    final address = locationState.value?.address ?? 'Connaught Place Outer Circle, Sector 4';
+    final address = locationState.value?.address ??
+        'Connaught Place Outer Circle, Sector 4';
     final contactsCount = contactsState.value?.length ?? 0;
 
     return PopScope(
@@ -94,7 +97,9 @@ class _EmergencyActiveScreenState extends ConsumerState<EmergencyActiveScreen> {
       onPopInvoked: (didPop) {
         if (!didPop) {
           ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('Emergency is active. Tap "I AM SAFE" to resolve.')),
+            const SnackBar(
+                content:
+                    Text('Emergency is active. Tap "I AM SAFE" to resolve.')),
           );
         }
       },
@@ -108,17 +113,24 @@ class _EmergencyActiveScreenState extends ConsumerState<EmergencyActiveScreen> {
               Container(
                 width: 10,
                 height: 10,
-                decoration: const BoxDecoration(shape: BoxShape.circle, color: Colors.white),
+                decoration: const BoxDecoration(
+                    shape: BoxShape.circle, color: Colors.white),
               ),
               const SizedBox(width: 8),
               const Text(
                 '🚨 EMERGENCY ACTIVE',
-                style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 18),
+                style: TextStyle(
+                    color: Colors.white,
+                    fontWeight: FontWeight.bold,
+                    fontSize: 18),
               ),
               const Spacer(),
               Text(
                 _formattedTimer,
-                style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 16),
+                style: const TextStyle(
+                    color: Colors.white,
+                    fontWeight: FontWeight.bold,
+                    fontSize: 16),
               ),
             ],
           ),
@@ -142,35 +154,50 @@ class _EmergencyActiveScreenState extends ConsumerState<EmergencyActiveScreen> {
                   children: [
                     const Row(
                       children: [
-                        Icon(Icons.my_location_rounded, color: AppColors.emergencyRed, size: 20),
+                        Icon(Icons.my_location_rounded,
+                            color: AppColors.emergencyRed, size: 20),
                         SizedBox(width: 8),
                         Text(
                           'Live Location Streamed',
-                          style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 15),
+                          style: TextStyle(
+                              color: Colors.white,
+                              fontWeight: FontWeight.bold,
+                              fontSize: 15),
                         ),
                       ],
                     ),
                     const SizedBox(height: 6),
                     Text(
                       address,
-                      style: const TextStyle(color: AppColors.gray300, fontSize: 14),
+                      style: const TextStyle(
+                          color: AppColors.gray300, fontSize: 14),
                     ),
                     const SizedBox(height: 8),
                     Row(
                       children: [
-                        const Icon(Icons.battery_5_bar_rounded, color: AppColors.safeGreen, size: 16),
+                        const Icon(Icons.battery_5_bar_rounded,
+                            color: AppColors.safeGreen, size: 16),
                         const SizedBox(width: 4),
-                        const Text('88% Battery', style: TextStyle(color: AppColors.gray400, fontSize: 12)),
+                        const Text('88% Battery',
+                            style: TextStyle(
+                                color: AppColors.gray400, fontSize: 12)),
                         const SizedBox(width: 16),
                         Icon(
-                          emergencyState.isOffline ? Icons.cloud_off_rounded : Icons.wifi_rounded,
-                          color: emergencyState.isOffline ? AppColors.warningAmber : AppColors.safeGreen,
+                          emergencyState.isOffline
+                              ? Icons.cloud_off_rounded
+                              : Icons.wifi_rounded,
+                          color: emergencyState.isOffline
+                              ? AppColors.warningAmber
+                              : AppColors.safeGreen,
                           size: 16,
                         ),
                         const SizedBox(width: 4),
                         Text(
-                          emergencyState.isOffline ? 'Offline Mode (SMS Queued)' : 'Live GPS & SMS Dispatched',
-                          style: const TextStyle(color: AppColors.gray400, fontSize: 12),
+                          emergencyState.isOffline
+                              ? 'Offline Mode (SMS Queued)'
+                              : 'Live GPS & SMS Dispatched',
+                          style: const TextStyle(
+                              color: AppColors.gray400, fontSize: 12),
                         ),
                       ],
                     ),
@@ -181,7 +208,11 @@ class _EmergencyActiveScreenState extends ConsumerState<EmergencyActiveScreen> {
               // Multi-Layer Alert Checklist
               const Text(
                 'MULTI-LAYER ALERT STATUS',
-                style: TextStyle(color: AppColors.gray400, fontSize: 12, fontWeight: FontWeight.bold, letterSpacing: 1),
+                style: TextStyle(
+                    color: AppColors.gray400,
+                    fontSize: 12,
+                    fontWeight: FontWeight.bold,
+                    letterSpacing: 1),
               ),
               const SizedBox(height: 12),
               _buildAlertLayerStatus(
@@ -200,7 +231,8 @@ class _EmergencyActiveScreenState extends ConsumerState<EmergencyActiveScreen> {
               ),
               _buildAlertLayerStatus(
                 layer: 'Layer 3: Local Authorities / Police',
-                subtitle: 'Emergency Dispatch pending manual escalation or voice confirmation',
+                subtitle:
+                    'Emergency Dispatch pending manual escalation or voice confirmation',
                 status: emergencyState.layer3AuthoritiesDispatched,
               ),
               const SizedBox(height: 24),
@@ -209,14 +241,19 @@ class _EmergencyActiveScreenState extends ConsumerState<EmergencyActiveScreen> {
                 width: double.infinity,
                 height: 52,
                 child: ElevatedButton.icon(
-                  style: ElevatedButton.styleFrom(backgroundColor: AppColors.emergencyRed),
+                  style: ElevatedButton.styleFrom(
+                      backgroundColor: AppColors.emergencyRed),
                   onPressed: () {
                     ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(content: Text('Simulated Call: Dialing Local Emergency Hotline 112...')),
+                      const SnackBar(
+                          content: Text(
+                              'Simulated Call: Dialing Local Emergency Hotline 112...')),
                     );
                   },
                   icon: const Icon(Icons.phone_in_talk_rounded),
-                  label: const Text('CALL POLICE (112 / 911)', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
+                  label: const Text('CALL POLICE (112 / 911)',
+                      style:
+                          TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
                 ),
               ),
               const SizedBox(height: 12),
@@ -224,22 +261,30 @@ class _EmergencyActiveScreenState extends ConsumerState<EmergencyActiveScreen> {
                 children: [
                   Expanded(
                     child: OutlinedButton.icon(
-                      style: OutlinedButton.styleFrom(foregroundColor: Colors.white, side: const BorderSide(color: AppColors.gray700)),
+                      style: OutlinedButton.styleFrom(
+                          foregroundColor: Colors.white,
+                          side: const BorderSide(color: AppColors.gray700)),
                       onPressed: () {
                         ScaffoldMessenger.of(context).showSnackBar(
-                          const SnackBar(content: Text('Simulated background audio & sensor capture active!')),
+                          const SnackBar(
+                              content: Text(
+                                  'Simulated background audio & sensor capture active!')),
                         );
                       },
-                      icon: const Icon(Icons.mic_rounded, color: AppColors.emergencyRed),
+                      icon: const Icon(Icons.mic_rounded,
+                          color: AppColors.emergencyRed),
                       label: const Text('RECORD AUDIO'),
                     ),
                   ),
                   const SizedBox(width: 12),
                   Expanded(
                     child: OutlinedButton.icon(
-                      style: OutlinedButton.styleFrom(foregroundColor: Colors.white, side: const BorderSide(color: AppColors.gray700)),
+                      style: OutlinedButton.styleFrom(
+                          foregroundColor: Colors.white,
+                          side: const BorderSide(color: AppColors.gray700)),
                       onPressed: () => context.push('/evidence'),
-                      icon: const Icon(Icons.folder_special_rounded, color: AppColors.accentBlue),
+                      icon: const Icon(Icons.folder_special_rounded,
+                          color: AppColors.accentBlue),
                       label: const Text('EVIDENCE VAULT'),
                     ),
                   ),
@@ -251,10 +296,13 @@ class _EmergencyActiveScreenState extends ConsumerState<EmergencyActiveScreen> {
                 width: double.infinity,
                 height: 54,
                 child: ElevatedButton.icon(
-                  style: ElevatedButton.styleFrom(backgroundColor: AppColors.safeGreen),
+                  style: ElevatedButton.styleFrom(
+                      backgroundColor: AppColors.safeGreen),
                   onPressed: _onMarkSafe,
                   icon: const Icon(Icons.check_circle_rounded),
-                  label: const Text('I AM SAFE (RESOLVE SOS)', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
+                  label: const Text('I AM SAFE (RESOLVE SOS)',
+                      style:
+                          TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
                 ),
               ),
             ],
@@ -264,7 +312,8 @@ class _EmergencyActiveScreenState extends ConsumerState<EmergencyActiveScreen> {
     );
   }
 
-  Widget _buildAlertLayerStatus({required String layer, required String subtitle, required bool status}) {
+  Widget _buildAlertLayerStatus(
+      {required String layer, required String subtitle, required bool status}) {
     return Container(
       margin: const EdgeInsets.only(bottom: 10),
       padding: const EdgeInsets.all(14),
@@ -275,7 +324,9 @@ class _EmergencyActiveScreenState extends ConsumerState<EmergencyActiveScreen> {
       child: Row(
         children: [
           Icon(
-            status ? Icons.check_circle_rounded : Icons.radio_button_unchecked_rounded,
+            status
+                ? Icons.check_circle_rounded
+                : Icons.radio_button_unchecked_rounded,
             color: status ? AppColors.safeGreen : AppColors.warningAmber,
           ),
           const SizedBox(width: 12),
@@ -283,9 +334,15 @@ class _EmergencyActiveScreenState extends ConsumerState<EmergencyActiveScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(layer, style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 14)),
+                Text(layer,
+                    style: const TextStyle(
+                        color: Colors.white,
+                        fontWeight: FontWeight.bold,
+                        fontSize: 14)),
                 const SizedBox(height: 2),
-                Text(subtitle, style: const TextStyle(color: AppColors.gray400, fontSize: 12)),
+                Text(subtitle,
+                    style: const TextStyle(
+                        color: AppColors.gray400, fontSize: 12)),
               ],
             ),
           ),

@@ -26,7 +26,8 @@ class _StealthModeScreenState extends ConsumerState<StealthModeScreen> {
         _shouldResetDisplay = false;
       } else if (key == '±') {
         if (_display != '0') {
-          _display = _display.startsWith('-') ? _display.substring(1) : '-$_display';
+          _display =
+              _display.startsWith('-') ? _display.substring(1) : '-$_display';
         }
       } else if (key == '%') {
         final val = double.tryParse(_display) ?? 0;
@@ -37,7 +38,10 @@ class _StealthModeScreenState extends ConsumerState<StealthModeScreen> {
         _shouldResetDisplay = true;
       } else if (key == '=') {
         // Secret Emergency Triggers
-        if (_display == '999' || _display == '911' || _display == '0000' || _display == '112') {
+        if (_display == '999' ||
+            _display == '911' ||
+            _display == '0000' ||
+            _display == '112') {
           context.push('/emergency/countdown');
           return;
         }
@@ -60,7 +64,9 @@ class _StealthModeScreenState extends ConsumerState<StealthModeScreen> {
               break;
           }
           // Format result (strip trailing .0 if integer)
-          _display = result % 1 == 0 ? result.toInt().toString() : result.toStringAsFixed(2);
+          _display = result % 1 == 0
+              ? result.toInt().toString()
+              : result.toStringAsFixed(2);
           _firstOperand = null;
           _operator = null;
           _shouldResetDisplay = true;
@@ -83,15 +89,18 @@ class _StealthModeScreenState extends ConsumerState<StealthModeScreen> {
       appBar: AppBar(
         backgroundColor: Colors.black,
         elevation: 0,
-        title: const Text('Calculator', style: TextStyle(color: Colors.white, fontSize: 18)),
+        title: const Text('Calculator',
+            style: TextStyle(color: Colors.white, fontSize: 18)),
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back_ios_new_rounded, color: Colors.white, size: 20),
+          icon: const Icon(Icons.arrow_back_ios_new_rounded,
+              color: Colors.white, size: 20),
           onPressed: () => context.pop(),
         ),
         actions: [
           if (AppConfig.demoMode)
             IconButton(
-              icon: const Icon(Icons.help_outline_rounded, color: Colors.white38, size: 20),
+              icon: const Icon(Icons.help_outline_rounded,
+                  color: Colors.white38, size: 20),
               tooltip: 'Stealth Passcode Info',
               onPressed: () {
                 showDialog(
@@ -105,7 +114,9 @@ class _StealthModeScreenState extends ConsumerState<StealthModeScreen> {
                       '• Long-press the "=" button for 2 seconds',
                     ),
                     actions: [
-                      TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('GOT IT')),
+                      TextButton(
+                          onPressed: () => Navigator.pop(ctx),
+                          child: const Text('GOT IT')),
                     ],
                   ),
                 );
@@ -118,7 +129,8 @@ class _StealthModeScreenState extends ConsumerState<StealthModeScreen> {
           children: [
             Expanded(
               child: Container(
-                padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
                 alignment: Alignment.bottomRight,
                 child: FittedBox(
                   fit: BoxFit.scaleDown,
@@ -126,7 +138,10 @@ class _StealthModeScreenState extends ConsumerState<StealthModeScreen> {
                   child: Text(
                     _display,
                     maxLines: 1,
-                    style: const TextStyle(color: Colors.white, fontSize: 64, fontWeight: FontWeight.w300),
+                    style: const TextStyle(
+                        color: Colors.white,
+                        fontSize: 64,
+                        fontWeight: FontWeight.w300),
                   ),
                 ),
               ),
@@ -159,7 +174,8 @@ class _StealthModeScreenState extends ConsumerState<StealthModeScreen> {
               return const SizedBox(width: 72, height: 72);
             }
 
-            final isOperator = key == '÷' || key == '×' || key == '-' || key == '+';
+            final isOperator =
+                key == '÷' || key == '×' || key == '-' || key == '+';
             final isTopRow = key == 'C' || key == '±' || key == '%';
             final isEquals = key == '=';
 

@@ -47,10 +47,13 @@ class EmergencyRepository {
     } else {
       // Broadcast SMS to user's configured emergency contacts
       final contacts = await _userRepository.getEmergencyContacts();
-      final user = await _userRepository.getCurrentUser() ?? MockData.defaultUser;
-      
+      final user =
+          await _userRepository.getCurrentUser() ?? MockData.defaultUser;
+
       final recipientPhone = contacts.isNotEmpty
-          ? (contacts.firstWhere((c) => c.isPrimary, orElse: () => contacts.first).phone)
+          ? (contacts
+              .firstWhere((c) => c.isPrimary, orElse: () => contacts.first)
+              .phone)
           : '+91 98765 11111';
 
       await _smsService.sendEmergencySms(

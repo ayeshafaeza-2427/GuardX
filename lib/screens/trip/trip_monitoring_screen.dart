@@ -24,7 +24,9 @@ class TripMonitoringScreen extends ConsumerWidget {
               icon: const Icon(Icons.cancel_outlined, color: Colors.grey),
               tooltip: 'Cancel Trip',
               onPressed: () async {
-                await ref.read(tripsProvider.notifier).cancelTrip(activeTrip.id);
+                await ref
+                    .read(tripsProvider.notifier)
+                    .cancelTrip(activeTrip.id);
                 if (context.mounted) {
                   ScaffoldMessenger.of(context).showSnackBar(
                     const SnackBar(content: Text('Trip monitoring cancelled.')),
@@ -51,7 +53,8 @@ class TripMonitoringScreen extends ConsumerWidget {
                     ),
                     child: Row(
                       children: [
-                        const Icon(Icons.alt_route_rounded, color: AppColors.accentBlue, size: 32),
+                        const Icon(Icons.alt_route_rounded,
+                            color: AppColors.accentBlue, size: 32),
                         const SizedBox(width: 12),
                         Expanded(
                           child: Column(
@@ -59,16 +62,21 @@ class TripMonitoringScreen extends ConsumerWidget {
                             children: [
                               const Text(
                                 'TRIP MONITORING ACTIVE',
-                                style: TextStyle(fontWeight: FontWeight.bold, color: AppColors.accentBlue),
+                                style: TextStyle(
+                                    fontWeight: FontWeight.bold,
+                                    color: AppColors.accentBlue),
                               ),
                               const SizedBox(height: 4),
                               Text(
                                 'From: ${activeTrip.origin} → To: ${activeTrip.destination}',
-                                style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 13),
+                                style: const TextStyle(
+                                    fontWeight: FontWeight.w600, fontSize: 13),
                               ),
                               Text(
                                 'ETA: ${Formatters.formatTime(activeTrip.estimatedArrival)}',
-                                style: const TextStyle(fontSize: 12, color: AppColors.textSecondaryLight),
+                                style: const TextStyle(
+                                    fontSize: 12,
+                                    color: AppColors.textSecondaryLight),
                               ),
                             ],
                           ),
@@ -77,7 +85,9 @@ class TripMonitoringScreen extends ConsumerWidget {
                     ),
                   ),
                   const SizedBox(height: 24),
-                  const Text('Real-Time Route Diagnostics', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+                  const Text('Real-Time Route Diagnostics',
+                      style:
+                          TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
                   const SizedBox(height: 12),
                   _buildDiagnosticItem(
                     title: 'Route Alignment',
@@ -85,8 +95,12 @@ class TripMonitoringScreen extends ConsumerWidget {
                         ? '⚠️ Deviation detected! Off designated route.'
                         : 'Normal (On Track along Safe Corridor)',
                     isOk: !activeTrip.routeDeviationDetected,
-                    icon: activeTrip.routeDeviationDetected ? Icons.warning_amber_rounded : Icons.check_circle_outline,
-                    onToggle: () => ref.read(tripsProvider.notifier).toggleDeviation(activeTrip.id),
+                    icon: activeTrip.routeDeviationDetected
+                        ? Icons.warning_amber_rounded
+                        : Icons.check_circle_outline,
+                    onToggle: () => ref
+                        .read(tripsProvider.notifier)
+                        .toggleDeviation(activeTrip.id),
                     toggleLabel: 'Simulate Deviation',
                   ),
                   _buildDiagnosticItem(
@@ -95,8 +109,12 @@ class TripMonitoringScreen extends ConsumerWidget {
                         ? '⚠️ Unusual stop detected (> 3 mins in isolated area)'
                         : 'Normal vehicle & pedestrian motion detected',
                     isOk: !activeTrip.unusualStopDetected,
-                    icon: activeTrip.unusualStopDetected ? Icons.warning_amber_rounded : Icons.check_circle_outline,
-                    onToggle: () => ref.read(tripsProvider.notifier).toggleUnusualStop(activeTrip.id),
+                    icon: activeTrip.unusualStopDetected
+                        ? Icons.warning_amber_rounded
+                        : Icons.check_circle_outline,
+                    onToggle: () => ref
+                        .read(tripsProvider.notifier)
+                        .toggleUnusualStop(activeTrip.id),
                     toggleLabel: 'Simulate Stop',
                   ),
                   _buildDiagnosticItem(
@@ -110,10 +128,14 @@ class TripMonitoringScreen extends ConsumerWidget {
                     text: 'End Trip Monitoring (Arrived Safe)',
                     backgroundColor: AppColors.safeGreen,
                     onPressed: () async {
-                      await ref.read(tripsProvider.notifier).completeTrip(activeTrip.id);
+                      await ref
+                          .read(tripsProvider.notifier)
+                          .completeTrip(activeTrip.id);
                       if (context.mounted) {
                         ScaffoldMessenger.of(context).showSnackBar(
-                          const SnackBar(content: Text('Trip completed safely! Monitoring ended.')),
+                          const SnackBar(
+                              content: Text(
+                                  'Trip completed safely! Monitoring ended.')),
                         );
                         context.pop();
                       }
@@ -146,14 +168,17 @@ class TripMonitoringScreen extends ConsumerWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            const Icon(Icons.directions_walk_rounded, size: 64, color: AppColors.accentBlue),
+            const Icon(Icons.directions_walk_rounded,
+                size: 64, color: AppColors.accentBlue),
             const SizedBox(height: 16),
-            const Text('No Active Trip Monitoring', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+            const Text('No Active Trip Monitoring',
+                style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
             const SizedBox(height: 8),
             const Text(
               'Start a live monitored trip to enable route deviation alerts, unusual stop detection, and automated emergency escalation.',
               textAlign: TextAlign.center,
-              style: TextStyle(color: AppColors.textSecondaryLight, fontSize: 14),
+              style:
+                  TextStyle(color: AppColors.textSecondaryLight, fontSize: 14),
             ),
             const SizedBox(height: 24),
             ElevatedButton.icon(
@@ -165,7 +190,8 @@ class TripMonitoringScreen extends ConsumerWidget {
                   origin: 'Connaught Place Metro',
                   destination: 'Vasant Kunj Hostel',
                   startTime: DateTime.now(),
-                  estimatedArrival: DateTime.now().add(const Duration(minutes: 30)),
+                  estimatedArrival:
+                      DateTime.now().add(const Duration(minutes: 30)),
                   status: 'active',
                   routeDeviationDetected: false,
                   unusualStopDetected: false,
@@ -197,13 +223,18 @@ class TripMonitoringScreen extends ConsumerWidget {
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 4.0),
         child: ListTile(
-          leading: Icon(icon, color: isOk ? AppColors.safeGreen : AppColors.warningAmber, size: 28),
-          title: Text(title, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14)),
+          leading: Icon(icon,
+              color: isOk ? AppColors.safeGreen : AppColors.warningAmber,
+              size: 28),
+          title: Text(title,
+              style:
+                  const TextStyle(fontWeight: FontWeight.bold, fontSize: 14)),
           subtitle: Text(status, style: const TextStyle(fontSize: 12)),
           trailing: onToggle != null
               ? TextButton(
                   onPressed: onToggle,
-                  child: Text(toggleLabel ?? 'Toggle', style: const TextStyle(fontSize: 11)),
+                  child: Text(toggleLabel ?? 'Toggle',
+                      style: const TextStyle(fontSize: 11)),
                 )
               : null,
         ),

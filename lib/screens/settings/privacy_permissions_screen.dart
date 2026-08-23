@@ -5,7 +5,8 @@ class PrivacyPermissionsScreen extends StatefulWidget {
   const PrivacyPermissionsScreen({super.key});
 
   @override
-  State<PrivacyPermissionsScreen> createState() => _PrivacyPermissionsScreenState();
+  State<PrivacyPermissionsScreen> createState() =>
+      _PrivacyPermissionsScreenState();
 }
 
 class _PrivacyPermissionsScreenState extends State<PrivacyPermissionsScreen> {
@@ -28,14 +29,16 @@ class _PrivacyPermissionsScreenState extends State<PrivacyPermissionsScreen> {
           const SizedBox(height: 20),
           _buildPermissionItem(
             title: 'GPS Location (Always Allowed)',
-            subtitle: 'Required for real-time location streaming and danger zone detection.',
+            subtitle:
+                'Required for real-time location streaming and danger zone detection.',
             icon: Icons.location_on_rounded,
             value: _locationAllowed,
             onChanged: (val) => setState(() => _locationAllowed = val),
           ),
           _buildPermissionItem(
             title: 'Microphone Access',
-            subtitle: 'Required for automatic audio evidence recording during active emergency.',
+            subtitle:
+                'Required for automatic audio evidence recording during active emergency.',
             icon: Icons.mic_rounded,
             value: _micAllowed,
             onChanged: (val) => setState(() => _micAllowed = val),
@@ -69,8 +72,10 @@ class _PrivacyPermissionsScreenState extends State<PrivacyPermissionsScreen> {
     return Card(
       margin: const EdgeInsets.only(bottom: 12),
       child: SwitchListTile(
-        secondary: Icon(icon, color: value ? AppColors.safeGreen : AppColors.gray400),
-        title: Text(title, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 15)),
+        secondary:
+            Icon(icon, color: value ? AppColors.safeGreen : AppColors.gray400),
+        title: Text(title,
+            style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 15)),
         subtitle: Text(subtitle, style: const TextStyle(fontSize: 12)),
         value: value,
         onChanged: onChanged,

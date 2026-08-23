@@ -3,7 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../app/app_config.dart';
 
-final themeModeProvider = StateNotifierProvider<ThemeModeNotifier, ThemeMode>((ref) {
+final themeModeProvider =
+    StateNotifierProvider<ThemeModeNotifier, ThemeMode>((ref) {
   return ThemeModeNotifier();
 });
 
@@ -29,7 +30,8 @@ class ThemeModeNotifier extends StateNotifier<ThemeMode> {
   }
 }
 
-final settingsProvider = StateNotifierProvider<SettingsNotifier, AppSettingsState>((ref) {
+final settingsProvider =
+    StateNotifierProvider<SettingsNotifier, AppSettingsState>((ref) {
   return SettingsNotifier();
 });
 
@@ -65,7 +67,8 @@ class AppSettingsState {
       shakeSosEnabled: shakeSosEnabled ?? this.shakeSosEnabled,
       voiceTriggerEnabled: voiceTriggerEnabled ?? this.voiceTriggerEnabled,
       autoEvidenceEnabled: autoEvidenceEnabled ?? this.autoEvidenceEnabled,
-      lowBatteryModeEnabled: lowBatteryModeEnabled ?? this.lowBatteryModeEnabled,
+      lowBatteryModeEnabled:
+          lowBatteryModeEnabled ?? this.lowBatteryModeEnabled,
       stealthModeEnabled: stealthModeEnabled ?? this.stealthModeEnabled,
       shakeSensitivity: shakeSensitivity ?? this.shakeSensitivity,
       sosCountdownSeconds: sosCountdownSeconds ?? this.sosCountdownSeconds,
@@ -97,10 +100,14 @@ class SettingsNotifier extends StateNotifier<AppSettingsState> {
     final prefs = await SharedPreferences.getInstance();
     state = state.copyWith(
       shakeSosEnabled: prefs.getBool(_shakeKey) ?? state.shakeSosEnabled,
-      voiceTriggerEnabled: prefs.getBool(_voiceKey) ?? state.voiceTriggerEnabled,
-      autoEvidenceEnabled: prefs.getBool(_evidenceKey) ?? state.autoEvidenceEnabled,
-      lowBatteryModeEnabled: prefs.getBool(_lowBatKey) ?? state.lowBatteryModeEnabled,
-      stealthModeEnabled: prefs.getBool(_stealthKey) ?? state.stealthModeEnabled,
+      voiceTriggerEnabled:
+          prefs.getBool(_voiceKey) ?? state.voiceTriggerEnabled,
+      autoEvidenceEnabled:
+          prefs.getBool(_evidenceKey) ?? state.autoEvidenceEnabled,
+      lowBatteryModeEnabled:
+          prefs.getBool(_lowBatKey) ?? state.lowBatteryModeEnabled,
+      stealthModeEnabled:
+          prefs.getBool(_stealthKey) ?? state.stealthModeEnabled,
     );
   }
 
@@ -134,6 +141,8 @@ class SettingsNotifier extends StateNotifier<AppSettingsState> {
     await prefs.setBool(_stealthKey, value);
   }
 
-  void setShakeSensitivity(double val) => state = state.copyWith(shakeSensitivity: val);
-  void setSosCountdown(int sec) => state = state.copyWith(sosCountdownSeconds: sec);
+  void setShakeSensitivity(double val) =>
+      state = state.copyWith(shakeSensitivity: val);
+  void setSosCountdown(int sec) =>
+      state = state.copyWith(sosCountdownSeconds: sec);
 }

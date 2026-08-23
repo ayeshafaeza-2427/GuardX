@@ -16,7 +16,8 @@ class SosButton extends StatefulWidget {
   State<SosButton> createState() => _SosButtonState();
 }
 
-class _SosButtonState extends State<SosButton> with SingleTickerProviderStateMixin {
+class _SosButtonState extends State<SosButton>
+    with SingleTickerProviderStateMixin {
   late AnimationController _pulseController;
   Timer? _holdTimer;
   double _holdProgress = 0.0;
@@ -86,7 +87,8 @@ class _SosButtonState extends State<SosButton> with SingleTickerProviderStateMix
       child: AnimatedBuilder(
         animation: _pulseController,
         builder: (context, child) {
-          final double pulseScale = _isHolding ? 1.0 : (1.0 + (_pulseController.value * 0.05));
+          final double pulseScale =
+              _isHolding ? 1.0 : (1.0 + (_pulseController.value * 0.05));
           return Transform.scale(
             scale: pulseScale,
             child: Stack(
@@ -98,7 +100,10 @@ class _SosButtonState extends State<SosButton> with SingleTickerProviderStateMix
                   height: 210,
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
-                    color: AppColors.emergencyRed.withValues(alpha: _isHolding ? 0.3 : 0.15 * (1 - _pulseController.value)),
+                    color: AppColors.emergencyRed.withValues(
+                        alpha: _isHolding
+                            ? 0.3
+                            : 0.15 * (1 - _pulseController.value)),
                   ),
                 ),
                 // Circular progress ring during hold
@@ -108,7 +113,8 @@ class _SosButtonState extends State<SosButton> with SingleTickerProviderStateMix
                   child: CircularProgressIndicator(
                     value: _holdProgress,
                     strokeWidth: 8,
-                    valueColor: const AlwaysStoppedAnimation<Color>(Colors.white),
+                    valueColor:
+                        const AlwaysStoppedAnimation<Color>(Colors.white),
                     backgroundColor: Colors.white24,
                   ),
                 ),

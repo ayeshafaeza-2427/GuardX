@@ -4,7 +4,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:safesphere_ai/screens/stealth/stealth_mode_screen.dart';
 
 void main() {
-  testWidgets('StealthModeScreen renders authentic calculator layout and does arithmetic', (WidgetTester tester) async {
+  testWidgets(
+      'StealthModeScreen renders authentic calculator layout and does arithmetic',
+      (WidgetTester tester) async {
     await tester.pumpWidget(
       const ProviderScope(
         child: MaterialApp(

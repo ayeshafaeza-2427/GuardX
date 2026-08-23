@@ -10,10 +10,13 @@ import '../repositories/offline_queue_repository.dart';
 import '../repositories/emergency_repository.dart';
 import 'contacts_provider.dart';
 
-final emergencyServiceProvider = Provider<EmergencyService>((ref) => MockEmergencyService());
+final emergencyServiceProvider =
+    Provider<EmergencyService>((ref) => MockEmergencyService());
 final smsServiceProvider = Provider<SmsService>((ref) => MockSmsService());
-final evidenceServiceProvider = Provider<EvidenceService>((ref) => MockEvidenceService());
-final offlineQueueRepositoryProvider = Provider<OfflineQueueRepository>((ref) => OfflineQueueRepository());
+final evidenceServiceProvider =
+    Provider<EvidenceService>((ref) => MockEvidenceService());
+final offlineQueueRepositoryProvider =
+    Provider<OfflineQueueRepository>((ref) => OfflineQueueRepository());
 
 final emergencyRepositoryProvider = Provider<EmergencyRepository>((ref) {
   return EmergencyRepository(
@@ -66,14 +69,18 @@ class EmergencyState {
       errorMessage: clearError ? null : (errorMessage ?? this.errorMessage),
       isOffline: isOffline ?? this.isOffline,
       pendingSyncCount: pendingSyncCount ?? this.pendingSyncCount,
-      layer1ContactsDispatched: layer1ContactsDispatched ?? this.layer1ContactsDispatched,
-      layer2CommunityDispatched: layer2CommunityDispatched ?? this.layer2CommunityDispatched,
-      layer3AuthoritiesDispatched: layer3AuthoritiesDispatched ?? this.layer3AuthoritiesDispatched,
+      layer1ContactsDispatched:
+          layer1ContactsDispatched ?? this.layer1ContactsDispatched,
+      layer2CommunityDispatched:
+          layer2CommunityDispatched ?? this.layer2CommunityDispatched,
+      layer3AuthoritiesDispatched:
+          layer3AuthoritiesDispatched ?? this.layer3AuthoritiesDispatched,
     );
   }
 }
 
-final activeEmergencyProvider = StateNotifierProvider<EmergencyNotifier, EmergencyState>((ref) {
+final activeEmergencyProvider =
+    StateNotifierProvider<EmergencyNotifier, EmergencyState>((ref) {
   final repository = ref.watch(emergencyRepositoryProvider);
   final offlineQueue = ref.watch(offlineQueueRepositoryProvider);
   return EmergencyNotifier(repository, offlineQueue);
@@ -83,7 +90,8 @@ class EmergencyNotifier extends StateNotifier<EmergencyState> {
   final EmergencyRepository _repository;
   final OfflineQueueRepository _offlineQueue;
 
-  EmergencyNotifier(this._repository, this._offlineQueue) : super(const EmergencyState()) {
+  EmergencyNotifier(this._repository, this._offlineQueue)
+      : super(const EmergencyState()) {
     refreshPendingQueueCount();
   }
 
@@ -99,7 +107,8 @@ class EmergencyNotifier extends StateNotifier<EmergencyState> {
     required String address,
     bool isOffline = false,
   }) async {
-    state = state.copyWith(isLoading: true, clearError: true, isOffline: isOffline);
+    state =
+        state.copyWith(isLoading: true, clearError: true, isOffline: isOffline);
     try {
       final event = await _repository.triggerEmergency(
         triggerType: triggerType,
@@ -146,7 +155,8 @@ class EmergencyNotifier extends StateNotifier<EmergencyState> {
     );
   }
 
-  Future<void> resolveSos(String summary, {String? address, double? lat, double? lng}) async {
+  Future<void> resolveSos(String summary,
+      {String? address, double? lat, double? lng}) async {
     final current = state.activeEvent;
     state = state.copyWith(isLoading: true);
     if (current != null) {

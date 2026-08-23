@@ -47,7 +47,8 @@ void main() {
       expect(trip.isActive, isTrue);
       expect(trip.isDeviation, isFalse);
 
-      final deviationTrip = trip.copyWith(routeDeviationDetected: true, status: 'deviation_warning');
+      final deviationTrip = trip.copyWith(
+          routeDeviationDetected: true, status: 'deviation_warning');
       expect(deviationTrip.isDeviation, isTrue);
     });
 

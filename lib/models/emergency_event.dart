@@ -60,7 +60,8 @@ class EmergencyEvent {
       contactsNotified: contactsNotified ?? this.contactsNotified,
       communityNotified: communityNotified ?? this.communityNotified,
       authoritiesNotified: authoritiesNotified ?? this.authoritiesNotified,
-      evidenceRecordingStarted: evidenceRecordingStarted ?? this.evidenceRecordingStarted,
+      evidenceRecordingStarted:
+          evidenceRecordingStarted ?? this.evidenceRecordingStarted,
       resolvedAt: resolvedAt ?? this.resolvedAt,
     );
   }

@@ -12,7 +12,8 @@ class MockEvidenceService implements EvidenceService {
       id: 'ev_${DateTime.now().millisecondsSinceEpoch}',
       emergencyEventId: eventId,
       type: 'audio',
-      filePath: '/storage/emulated/0/ResQ/audio_${DateTime.now().millisecondsSinceEpoch}.m4a',
+      filePath:
+          '/storage/emulated/0/ResQ/audio_${DateTime.now().millisecondsSinceEpoch}.m4a',
       timestamp: DateTime.now(),
       durationSeconds: 15,
       syncStatus: 'Local',

@@ -23,9 +23,11 @@ class IncidentReportDetailsScreen extends ConsumerWidget {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              const Icon(Icons.description_outlined, size: 64, color: Colors.grey),
+              const Icon(Icons.description_outlined,
+                  size: 64, color: Colors.grey),
               const SizedBox(height: 16),
-              const Text('Report not found or removed.', style: TextStyle(fontSize: 16)),
+              const Text('Report not found or removed.',
+                  style: TextStyle(fontSize: 16)),
               const SizedBox(height: 20),
               ElevatedButton(
                 onPressed: () => context.pop(),
@@ -42,11 +44,14 @@ class IncidentReportDetailsScreen extends ConsumerWidget {
         title: Text('Report #${Formatters.safeShortId(report.id)}'),
         actions: [
           IconButton(
-            icon: const Icon(Icons.picture_as_pdf_rounded, color: AppColors.emergencyRed),
+            icon: const Icon(Icons.picture_as_pdf_rounded,
+                color: AppColors.emergencyRed),
             tooltip: 'Export PDF',
             onPressed: () {
               ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(content: Text('Exporting encrypted SHA-256 PDF report to Downloads...')),
+                const SnackBar(
+                    content: Text(
+                        'Exporting encrypted SHA-256 PDF report to Downloads...')),
               );
             },
           ),
@@ -65,14 +70,20 @@ class IncidentReportDetailsScreen extends ConsumerWidget {
               ),
               child: Row(
                 children: [
-                  const Icon(Icons.verified_rounded, color: AppColors.safeGreen, size: 28),
+                  const Icon(Icons.verified_rounded,
+                      color: AppColors.safeGreen, size: 28),
                   const SizedBox(width: 12),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text('Status: ${report.resolutionStatus}', style: const TextStyle(fontWeight: FontWeight.bold, color: AppColors.safeGreen)),
-                        Text('Timestamp: ${Formatters.formatDateTime(report.timestamp)}', style: const TextStyle(fontSize: 12)),
+                        Text('Status: ${report.resolutionStatus}',
+                            style: const TextStyle(
+                                fontWeight: FontWeight.bold,
+                                color: AppColors.safeGreen)),
+                        Text(
+                            'Timestamp: ${Formatters.formatDateTime(report.timestamp)}',
+                            style: const TextStyle(fontSize: 12)),
                       ],
                     ),
                   ),
@@ -80,30 +91,39 @@ class IncidentReportDetailsScreen extends ConsumerWidget {
               ),
             ),
             const SizedBox(height: 24),
-            const Text('Incident Summary', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+            const Text('Incident Summary',
+                style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
             const SizedBox(height: 8),
-            Text(report.summary, style: const TextStyle(fontSize: 15, height: 1.4)),
+            Text(report.summary,
+                style: const TextStyle(fontSize: 15, height: 1.4)),
             const SizedBox(height: 24),
-            const Text('Verified Chronological Timeline', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+            const Text('Verified Chronological Timeline',
+                style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
             const SizedBox(height: 12),
             ...report.timelineEvents.map((e) => Padding(
                   padding: const EdgeInsets.only(bottom: 8.0),
                   child: Row(
                     children: [
-                      const Icon(Icons.circle, size: 8, color: AppColors.accentBlue),
+                      const Icon(Icons.circle,
+                          size: 8, color: AppColors.accentBlue),
                       const SizedBox(width: 12),
-                      Expanded(child: Text(e, style: const TextStyle(fontSize: 14))),
+                      Expanded(
+                          child: Text(e, style: const TextStyle(fontSize: 14))),
                     ],
                   ),
                 )),
             const SizedBox(height: 24),
-            const Text('Location History', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+            const Text('Location History',
+                style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
             const SizedBox(height: 8),
-            Text(report.locationAddress, style: const TextStyle(color: AppColors.textSecondaryLight)),
+            Text(report.locationAddress,
+                style: const TextStyle(color: AppColors.textSecondaryLight)),
             const SizedBox(height: 24),
-            const Text('Notified Emergency Contacts', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+            const Text('Notified Emergency Contacts',
+                style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
             const SizedBox(height: 8),
-            Text(report.notifiedContacts.join(', '), style: const TextStyle(fontSize: 14)),
+            Text(report.notifiedContacts.join(', '),
+                style: const TextStyle(fontSize: 14)),
           ],
         ),
       ),

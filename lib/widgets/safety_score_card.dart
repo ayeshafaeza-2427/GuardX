@@ -66,7 +66,11 @@ class SafetyScoreCard extends StatelessWidget {
                     ),
                     const SizedBox(height: 2),
                     Text(
-                      score >= 75 ? 'Safe Environment' : (score >= 50 ? 'Moderate Risk Area' : 'High Risk Area'),
+                      score >= 75
+                          ? 'Safe Environment'
+                          : (score >= 50
+                              ? 'Moderate Risk Area'
+                              : 'High Risk Area'),
                       style: const TextStyle(
                         fontSize: 15,
                         fontWeight: FontWeight.bold,

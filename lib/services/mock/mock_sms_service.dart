@@ -10,7 +10,8 @@ class MockSmsService implements SmsService {
     required String address,
   }) async {
     await Future.delayed(const Duration(milliseconds: 300));
-    print('[Demo SMS Sent to $recipientPhone]: EMERGENCY ALERT — $userName may need urgent help near $address (https://maps.google.com/?q=$latitude,$longitude)');
+    print(
+        '[Demo SMS Sent to $recipientPhone]: EMERGENCY ALERT — $userName may need urgent help near $address (https://maps.google.com/?q=$latitude,$longitude)');
     return true;
   }
 }

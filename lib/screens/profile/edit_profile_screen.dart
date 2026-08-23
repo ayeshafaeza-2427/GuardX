@@ -24,8 +24,10 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
     super.didChangeDependencies();
     if (!_initialized) {
       final user = ref.read(authStateProvider).value;
-      _nameController = TextEditingController(text: user?.name ?? 'Ayesha Khan');
-      _phoneController = TextEditingController(text: user?.phone ?? '+91 98765 43210');
+      _nameController =
+          TextEditingController(text: user?.name ?? 'Ayesha Khan');
+      _phoneController =
+          TextEditingController(text: user?.phone ?? '+91 98765 43210');
       _initialized = true;
     }
   }
@@ -45,11 +47,14 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
 
     final userRepo = ref.read(userRepositoryProvider);
     await userRepo.updateProfile(name: name, phone: phone);
-    await ref.read(authStateProvider.notifier).updateProfile(name: name, phone: phone);
+    await ref
+        .read(authStateProvider.notifier)
+        .updateProfile(name: name, phone: phone);
 
     if (mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Profile details updated and saved successfully!')),
+        const SnackBar(
+            content: Text('Profile details updated and saved successfully!')),
       );
       context.pop();
     }
@@ -68,7 +73,8 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
               children: [
                 TextFormField(
                   controller: _nameController,
-                  validator: (val) => Validators.validateRequired(val, 'Full Name'),
+                  validator: (val) =>
+                      Validators.validateRequired(val, 'Full Name'),
                   decoration: const InputDecoration(
                     labelText: 'Full Name',
                     prefixIcon: Icon(Icons.person_outline),

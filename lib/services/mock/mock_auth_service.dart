@@ -26,7 +26,8 @@ class MockAuthService implements AuthService {
   }
 
   @override
-  Future<UserModel> signup(String name, String email, String phone, String password) async {
+  Future<UserModel> signup(
+      String name, String email, String phone, String password) async {
     await Future.delayed(const Duration(milliseconds: 600));
     _currentUser = UserModel(
       id: 'user_${DateTime.now().millisecondsSinceEpoch}',

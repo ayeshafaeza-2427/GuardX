@@ -8,7 +8,8 @@ final authServiceProvider = Provider<AuthService>((ref) {
   return MockAuthService();
 });
 
-final authStateProvider = StateNotifierProvider<AuthNotifier, AsyncValue<UserModel?>>((ref) {
+final authStateProvider =
+    StateNotifierProvider<AuthNotifier, AsyncValue<UserModel?>>((ref) {
   final authService = ref.watch(authServiceProvider);
   return AuthNotifier(authService, ref);
 });
@@ -17,7 +18,8 @@ class AuthNotifier extends StateNotifier<AsyncValue<UserModel?>> {
   final AuthService _authService;
   final Ref _ref;
 
-  AuthNotifier(this._authService, this._ref) : super(const AsyncValue.loading()) {
+  AuthNotifier(this._authService, this._ref)
+      : super(const AsyncValue.loading()) {
     checkCurrentUser();
   }
 
@@ -43,7 +45,8 @@ class AuthNotifier extends StateNotifier<AsyncValue<UserModel?>> {
     }
   }
 
-  Future<bool> signup(String name, String email, String phone, String password) async {
+  Future<bool> signup(
+      String name, String email, String phone, String password) async {
     state = const AsyncValue.loading();
     try {
       final user = await _authService.signup(name, email, phone, password);
@@ -55,7 +58,8 @@ class AuthNotifier extends StateNotifier<AsyncValue<UserModel?>> {
     }
   }
 
-  Future<void> updateProfile({required String name, required String phone}) async {
+  Future<void> updateProfile(
+      {required String name, required String phone}) async {
     try {
       final currentUser = state.value;
       if (currentUser != null) {

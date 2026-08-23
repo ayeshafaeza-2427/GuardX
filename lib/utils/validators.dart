@@ -30,7 +30,8 @@ class Validators {
     return null;
   }
 
-  static String? validateConfirmPassword(String? password, String? confirmPassword) {
+  static String? validateConfirmPassword(
+      String? password, String? confirmPassword) {
     if (confirmPassword == null || confirmPassword.isEmpty) {
       return 'Please confirm password';
     }
@@ -47,7 +48,8 @@ class Validators {
     return null;
   }
 
-  static String? validateNotEmpty(String? value, String fieldName) => validateRequired(value, fieldName);
+  static String? validateNotEmpty(String? value, String fieldName) =>
+      validateRequired(value, fieldName);
 
   static String? validatePositiveInteger(String? value, String fieldName) {
     if (value == null || value.trim().isEmpty) {

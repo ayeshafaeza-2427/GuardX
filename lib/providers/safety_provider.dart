@@ -16,7 +16,8 @@ final dangerZonesProvider = FutureProvider<List<DangerZone>>((ref) async {
 
 final contextRiskProvider = FutureProvider<Map<String, dynamic>>((ref) async {
   final service = ref.watch(aiServiceProvider);
-  final location = await ref.watch(currentLocationProvider.future).catchError((_) => null);
+  final location =
+      await ref.watch(currentLocationProvider.future).catchError((_) => null);
 
   return await service.evaluateContextRisk(
     latitude: location?.latitude ?? 28.6139,
@@ -61,5 +62,6 @@ final safePlacesProvider = Provider<List<Map<String, dynamic>>>((ref) {
 
 final safeRouteProvider = FutureProvider<Map<String, dynamic>>((ref) async {
   final mapService = ref.watch(mapServiceProvider);
-  return await mapService.calculateSafestRoute(28.6139, 77.2090, 28.6280, 77.2180);
+  return await mapService.calculateSafestRoute(
+      28.6139, 77.2090, 28.6280, 77.2180);
 });

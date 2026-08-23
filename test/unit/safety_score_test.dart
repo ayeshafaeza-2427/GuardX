@@ -9,7 +9,8 @@ void main() {
       aiService = MockAIService();
     });
 
-    test('Late night solo movement in isolated area yields High Risk label', () async {
+    test('Late night solo movement in isolated area yields High Risk label',
+        () async {
       final lateNight = DateTime(2026, 8, 17, 23, 30);
       final result = await aiService.evaluateContextRisk(
         latitude: 28.6139,

@@ -3,7 +3,9 @@ import '../models/incident_report.dart';
 import '../repositories/emergency_repository.dart';
 import 'emergency_provider.dart';
 
-final incidentReportsProvider = StateNotifierProvider<ReportsNotifier, AsyncValue<List<IncidentReport>>>((ref) {
+final incidentReportsProvider =
+    StateNotifierProvider<ReportsNotifier, AsyncValue<List<IncidentReport>>>(
+        (ref) {
   final repo = ref.watch(emergencyRepositoryProvider);
   return ReportsNotifier(repo);
 });

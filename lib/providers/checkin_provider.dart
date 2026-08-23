@@ -3,7 +3,9 @@ import '../models/check_in.dart';
 import '../repositories/safety_repository.dart';
 import 'trip_provider.dart';
 
-final checkInsProvider = StateNotifierProvider<CheckInsNotifier, AsyncValue<List<SafetyCheckIn>>>((ref) {
+final checkInsProvider =
+    StateNotifierProvider<CheckInsNotifier, AsyncValue<List<SafetyCheckIn>>>(
+        (ref) {
   return CheckInsNotifier(ref.watch(safetyRepositoryProvider));
 });
 
@@ -58,7 +60,8 @@ class CheckInsNotifier extends StateNotifier<AsyncValue<List<SafetyCheckIn>>> {
     final item = currentList.where((c) => c.id == checkInId).firstOrNull;
     if (item != null) {
       final updated = item.copyWith(
-        expectedArrivalTime: item.expectedArrivalTime.add(Duration(minutes: additionalMinutes)),
+        expectedArrivalTime:
+            item.expectedArrivalTime.add(Duration(minutes: additionalMinutes)),
       );
       await _repository.updateCheckIn(updated);
       await loadCheckIns();

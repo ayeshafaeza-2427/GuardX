@@ -9,7 +9,8 @@ final evidenceListProvider =
   return await service.getEvidenceForEvent(eventId);
 });
 
-final allEvidenceProvider = StateNotifierProvider<EvidenceNotifier, AsyncValue<List<Evidence>>>((ref) {
+final allEvidenceProvider =
+    StateNotifierProvider<EvidenceNotifier, AsyncValue<List<Evidence>>>((ref) {
   final service = ref.watch(evidenceServiceProvider);
   return EvidenceNotifier(service);
 });
