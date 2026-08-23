@@ -10,7 +10,8 @@ class ForgotPasswordScreen extends ConsumerStatefulWidget {
   const ForgotPasswordScreen({super.key});
 
   @override
-  ConsumerState<ForgotPasswordScreen> createState() => _ForgotPasswordScreenState();
+  ConsumerState<ForgotPasswordScreen> createState() =>
+      _ForgotPasswordScreenState();
 }
 
 class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
@@ -20,7 +21,9 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
 
   void _onReset() async {
     if (_formKey.currentState!.validate()) {
-      await ref.read(authServiceProvider).sendPasswordReset(_emailController.text.trim());
+      await ref
+          .read(authServiceProvider)
+          .sendPasswordReset(_emailController.text.trim());
       setState(() => _sent = true);
     }
   }
@@ -36,17 +39,20 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
               ? Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    const Icon(Icons.mark_email_read_rounded, size: 72, color: AppColors.safeGreen),
+                    const Icon(Icons.mark_email_read_rounded,
+                        size: 72, color: AppColors.safeGreen),
                     const SizedBox(height: 20),
                     const Text(
                       'Password Reset Link Sent',
-                      style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
+                      style:
+                          TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
                     ),
                     const SizedBox(height: 12),
                     Text(
                       'We have sent a password reset email to ${_emailController.text}. Please check your inbox.',
                       textAlign: TextAlign.center,
-                      style: const TextStyle(color: AppColors.textSecondaryLight, fontSize: 15),
+                      style: const TextStyle(
+                          color: AppColors.textSecondaryLight, fontSize: 15),
                     ),
                     const SizedBox(height: 32),
                     PrimaryButton(
@@ -63,12 +69,14 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
                       const SizedBox(height: 20),
                       const Text(
                         'Forgot Password?',
-                        style: TextStyle(fontSize: 26, fontWeight: FontWeight.bold),
+                        style: TextStyle(
+                            fontSize: 26, fontWeight: FontWeight.bold),
                       ),
                       const SizedBox(height: 8),
                       const Text(
                         'Enter your registered email address to receive password reset instructions.',
-                        style: TextStyle(color: AppColors.textSecondaryLight, fontSize: 15),
+                        style: TextStyle(
+                            color: AppColors.textSecondaryLight, fontSize: 15),
                       ),
                       const SizedBox(height: 32),
                       TextFormField(

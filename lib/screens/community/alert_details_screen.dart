@@ -12,7 +12,8 @@ class AlertDetailsScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final alertsState = ref.watch(communityAlertsProvider);
-    final alert = alertsState.value?.firstWhere((a) => a.id == alertId, orElse: () => alertsState.value!.first);
+    final alert = alertsState.value?.firstWhere((a) => a.id == alertId,
+        orElse: () => alertsState.value!.first);
 
     if (alert == null) {
       return Scaffold(
@@ -31,47 +32,65 @@ class AlertDetailsScreen extends ConsumerWidget {
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
               decoration: BoxDecoration(
-                color: alert.severity == 'High' ? AppColors.emergencyRedLight : AppColors.warningAmberLight,
+                color: alert.severity == 'High'
+                    ? AppColors.emergencyRedLight
+                    : AppColors.warningAmberLight,
                 borderRadius: BorderRadius.circular(20),
               ),
               child: Text(
                 '${alert.severity.toUpperCase()} SEVERITY • ${alert.category.toUpperCase()}',
                 style: TextStyle(
-                  color: alert.severity == 'High' ? AppColors.emergencyRed : AppColors.warningAmber,
+                  color: alert.severity == 'High'
+                      ? AppColors.emergencyRed
+                      : AppColors.warningAmber,
                   fontWeight: FontWeight.bold,
                   fontSize: 12,
                 ),
               ),
             ),
             const SizedBox(height: 16),
-            Text(alert.title, style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold)),
+            Text(alert.title,
+                style:
+                    const TextStyle(fontSize: 22, fontWeight: FontWeight.bold)),
             const SizedBox(height: 8),
             Row(
               children: [
-                const Icon(Icons.location_on_outlined, color: AppColors.accentBlue, size: 18),
+                const Icon(Icons.location_on_outlined,
+                    color: AppColors.accentBlue, size: 18),
                 const SizedBox(width: 4),
-                Text('${alert.locationName} (${alert.distanceKm} km away)', style: const TextStyle(color: AppColors.textSecondaryLight)),
+                Text('${alert.locationName} (${alert.distanceKm} km away)',
+                    style:
+                        const TextStyle(color: AppColors.textSecondaryLight)),
               ],
             ),
             const SizedBox(height: 20),
-            const Text('Description', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
+            const Text('Description',
+                style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
             const SizedBox(height: 6),
-            Text(alert.description, style: const TextStyle(fontSize: 15, height: 1.4)),
+            Text(alert.description,
+                style: const TextStyle(fontSize: 15, height: 1.4)),
             const SizedBox(height: 24),
             Card(
               child: Padding(
                 padding: const EdgeInsets.all(16.0),
                 child: Row(
                   children: [
-                    const Icon(Icons.shield_moon_rounded, color: AppColors.safeGreen, size: 32),
+                    const Icon(Icons.shield_moon_rounded,
+                        color: AppColors.safeGreen, size: 32),
                     const SizedBox(width: 12),
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text('${alert.helperCount} Community Guardians Responding', style: const TextStyle(fontWeight: FontWeight.bold)),
+                          Text(
+                              '${alert.helperCount} Community Guardians Responding',
+                              style:
+                                  const TextStyle(fontWeight: FontWeight.bold)),
                           const SizedBox(height: 2),
-                          const Text('Approximate location masked for safety.', style: TextStyle(fontSize: 12, color: AppColors.textSecondaryLight)),
+                          const Text('Approximate location masked for safety.',
+                              style: TextStyle(
+                                  fontSize: 12,
+                                  color: AppColors.textSecondaryLight)),
                         ],
                       ),
                     ),
@@ -81,12 +100,18 @@ class AlertDetailsScreen extends ConsumerWidget {
             ),
             const SizedBox(height: 36),
             PrimaryButton(
-              text: alert.isAssisting ? 'YOU ARE ASSISTING THIS ALERT' : 'I AM ASSISTING / RESPONDING',
-              backgroundColor: alert.isAssisting ? AppColors.safeGreen : AppColors.emergencyRed,
+              text: alert.isAssisting
+                  ? 'YOU ARE ASSISTING THIS ALERT'
+                  : 'I AM ASSISTING / RESPONDING',
+              backgroundColor: alert.isAssisting
+                  ? AppColors.safeGreen
+                  : AppColors.emergencyRed,
               onPressed: () {
                 ref.read(communityAlertsProvider.notifier).assist(alert.id);
                 ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(content: Text('Status updated! Nearby helpers notified.')),
+                  const SnackBar(
+                      content:
+                          Text('Status updated! Nearby helpers notified.')),
                 );
               },
             ),

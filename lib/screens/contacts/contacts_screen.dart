@@ -28,11 +28,16 @@ class ContactsScreen extends ConsumerWidget {
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    const Icon(Icons.person_add_disabled_rounded, size: 64, color: Colors.grey),
+                    const Icon(Icons.person_add_disabled_rounded,
+                        size: 64, color: Colors.grey),
                     const SizedBox(height: 16),
-                    const Text('No Emergency Contacts Added', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+                    const Text('No Emergency Contacts Added',
+                        style: TextStyle(
+                            fontSize: 18, fontWeight: FontWeight.bold)),
                     const SizedBox(height: 8),
-                    const Text('Add at least one trusted contact to receive emergency alerts.', textAlign: TextAlign.center),
+                    const Text(
+                        'Add at least one trusted contact to receive emergency alerts.',
+                        textAlign: TextAlign.center),
                     const SizedBox(height: 24),
                     ElevatedButton(
                       onPressed: () => context.push('/contacts/add'),
@@ -51,7 +56,9 @@ class ContactsScreen extends ConsumerWidget {
                     onTap: () => context.push('/contacts/detail/${contact.id}'),
                     onTestAlert: () {
                       ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(content: Text('Simulated Test Emergency SMS sent to ${contact.name} (${contact.phone})!')),
+                        SnackBar(
+                            content: Text(
+                                'Simulated Test Emergency SMS sent to ${contact.name} (${contact.phone})!')),
                       );
                     },
                   );

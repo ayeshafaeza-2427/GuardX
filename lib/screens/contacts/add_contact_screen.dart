@@ -55,7 +55,8 @@ class _AddContactScreenState extends ConsumerState<AddContactScreen> {
                     labelText: 'Contact Full Name',
                     prefixIcon: Icon(Icons.person_outline),
                   ),
-                  validator: (val) => Validators.validateRequired(val, 'Contact name'),
+                  validator: (val) =>
+                      Validators.validateRequired(val, 'Contact name'),
                 ),
                 const SizedBox(height: 16),
                 TextFormField(
@@ -69,20 +70,29 @@ class _AddContactScreenState extends ConsumerState<AddContactScreen> {
                 ),
                 const SizedBox(height: 16),
                 DropdownButtonFormField<String>(
-                  value: _relationship,
+                  initialValue: _relationship,
                   decoration: const InputDecoration(
                     labelText: 'Relationship',
                     prefixIcon: Icon(Icons.family_restroom_rounded),
                   ),
-                  items: ['Parent', 'Spouse', 'Sibling', 'Child', 'Friend', 'Colleague']
+                  items: [
+                    'Parent',
+                    'Spouse',
+                    'Sibling',
+                    'Child',
+                    'Friend',
+                    'Colleague'
+                  ]
                       .map((r) => DropdownMenuItem(value: r, child: Text(r)))
                       .toList(),
                   onChanged: (val) => setState(() => _relationship = val!),
                 ),
                 const SizedBox(height: 16),
                 SwitchListTile(
-                  title: const Text('Mark as Primary Emergency Contact', style: TextStyle(fontWeight: FontWeight.bold)),
-                  subtitle: const Text('Primary contacts receive instant voice call escalation during SOS.'),
+                  title: const Text('Mark as Primary Emergency Contact',
+                      style: TextStyle(fontWeight: FontWeight.bold)),
+                  subtitle: const Text(
+                      'Primary contacts receive instant voice call escalation during SOS.'),
                   value: _isPrimary,
                   onChanged: (val) => setState(() => _isPrimary = val),
                 ),

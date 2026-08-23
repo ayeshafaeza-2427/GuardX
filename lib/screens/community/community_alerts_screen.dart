@@ -19,7 +19,8 @@ class CommunityAlertsScreen extends ConsumerWidget {
             icon: const Icon(Icons.add_alert_rounded),
             onPressed: () {
               ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(content: Text('Report Community Alert feature opened')),
+                const SnackBar(
+                    content: Text('Report Community Alert feature opened')),
               );
             },
           ),
@@ -37,9 +38,14 @@ class CommunityAlertsScreen extends ConsumerWidget {
                     alert: alert,
                     onTap: () => context.push('/community/alert/${alert.id}'),
                     onAssist: () {
-                      ref.read(communityAlertsProvider.notifier).assist(alert.id);
+                      ref
+                          .read(communityAlertsProvider.notifier)
+                          .assist(alert.id);
                       ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(content: Text(alert.isAssisting ? 'You are no longer responding.' : 'Thank you! Your assistance response was logged.')),
+                        SnackBar(
+                            content: Text(alert.isAssisting
+                                ? 'You are no longer responding.'
+                                : 'Thank you! Your assistance response was logged.')),
                       );
                     },
                   );

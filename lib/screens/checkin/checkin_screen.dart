@@ -26,18 +26,25 @@ class CheckInScreen extends ConsumerWidget {
                     margin: const EdgeInsets.only(bottom: 12),
                     child: ListTile(
                       onTap: () => context.push('/checkin/active'),
-                      leading: const Icon(Icons.alarm_on_rounded, color: AppColors.warningAmber, size: 32),
-                      title: Text(item.destination, style: const TextStyle(fontWeight: FontWeight.bold)),
-                      subtitle: Text('ETA: ${Formatters.formatTime(item.expectedArrivalTime)} • Notify ${item.contactName}'),
+                      leading: const Icon(Icons.alarm_on_rounded,
+                          color: AppColors.warningAmber, size: 32),
+                      title: Text(item.destination,
+                          style: const TextStyle(fontWeight: FontWeight.bold)),
+                      subtitle: Text(
+                          'ETA: ${Formatters.formatTime(item.expectedArrivalTime)} • Notify ${item.contactName}'),
                       trailing: Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 10, vertical: 4),
                         decoration: BoxDecoration(
                           color: AppColors.warningAmberLight,
                           borderRadius: BorderRadius.circular(12),
                         ),
                         child: Text(
                           item.status.toUpperCase(),
-                          style: const TextStyle(color: AppColors.warningAmber, fontWeight: FontWeight.bold, fontSize: 10),
+                          style: const TextStyle(
+                              color: AppColors.warningAmber,
+                              fontWeight: FontWeight.bold,
+                              fontSize: 10),
                         ),
                       ),
                     ),

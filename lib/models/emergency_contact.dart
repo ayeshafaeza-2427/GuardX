@@ -42,7 +42,8 @@ class EmergencyContact {
         'priority': priority,
       };
 
-  factory EmergencyContact.fromJson(Map<String, dynamic> json) => EmergencyContact(
+  factory EmergencyContact.fromJson(Map<String, dynamic> json) =>
+      EmergencyContact(
         id: json['id'] ?? '',
         name: json['name'] ?? '',
         phone: json['phone'] ?? '',

@@ -53,12 +53,14 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                         color: AppColors.emergencyRedLight,
                         borderRadius: BorderRadius.circular(16),
                       ),
-                      child: const Icon(Icons.shield_rounded, color: AppColors.emergencyRed, size: 32),
+                      child: const Icon(Icons.shield_rounded,
+                          color: AppColors.emergencyRed, size: 32),
                     ),
                     const SizedBox(width: 12),
                     const Text(
                       'ResQ AI',
-                      style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+                      style:
+                          TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
                     ),
                   ],
                 ),
@@ -70,7 +72,8 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                 const SizedBox(height: 8),
                 const Text(
                   'Sign in to access your personal safety network.',
-                  style: TextStyle(color: AppColors.textSecondaryLight, fontSize: 15),
+                  style: TextStyle(
+                      color: AppColors.textSecondaryLight, fontSize: 15),
                 ),
                 const SizedBox(height: 32),
                 TextFormField(
@@ -90,8 +93,11 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                     labelText: 'Password',
                     prefixIcon: const Icon(Icons.lock_outline),
                     suffixIcon: IconButton(
-                      icon: Icon(_obscurePassword ? Icons.visibility_off : Icons.visibility),
-                      onPressed: () => setState(() => _obscurePassword = !_obscurePassword),
+                      icon: Icon(_obscurePassword
+                          ? Icons.visibility_off
+                          : Icons.visibility),
+                      onPressed: () =>
+                          setState(() => _obscurePassword = !_obscurePassword),
                     ),
                   ),
                   validator: Validators.validatePassword,
@@ -101,7 +107,8 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                   alignment: Alignment.centerRight,
                   child: TextButton(
                     onPressed: () => context.push('/forgot-password'),
-                    child: const Text('Forgot Password?', style: TextStyle(color: AppColors.accentBlue)),
+                    child: const Text('Forgot Password?',
+                        style: TextStyle(color: AppColors.accentBlue)),
                   ),
                 ),
                 const SizedBox(height: 24),
@@ -114,12 +121,15 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    const Text("Don't have an account? ", style: TextStyle(color: AppColors.textSecondaryLight)),
+                    const Text("Don't have an account? ",
+                        style: TextStyle(color: AppColors.textSecondaryLight)),
                     GestureDetector(
                       onTap: () => context.push('/signup'),
                       child: const Text(
                         'Sign Up',
-                        style: TextStyle(color: AppColors.emergencyRed, fontWeight: FontWeight.bold),
+                        style: TextStyle(
+                            color: AppColors.emergencyRed,
+                            fontWeight: FontWeight.bold),
                       ),
                     ),
                   ],

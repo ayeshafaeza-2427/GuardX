@@ -7,11 +7,14 @@ final userRepositoryProvider = Provider<UserRepository>((ref) {
   return UserRepository(ref.read(authServiceProvider));
 });
 
-final contactsProvider = StateNotifierProvider<ContactsNotifier, AsyncValue<List<EmergencyContact>>>((ref) {
+final contactsProvider =
+    StateNotifierProvider<ContactsNotifier, AsyncValue<List<EmergencyContact>>>(
+        (ref) {
   return ContactsNotifier(ref.read(userRepositoryProvider));
 });
 
-class ContactsNotifier extends StateNotifier<AsyncValue<List<EmergencyContact>>> {
+class ContactsNotifier
+    extends StateNotifier<AsyncValue<List<EmergencyContact>>> {
   final UserRepository _repository;
 
   ContactsNotifier(this._repository) : super(const AsyncValue.loading()) {

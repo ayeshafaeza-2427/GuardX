@@ -57,7 +57,8 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
                 const SizedBox(height: 8),
                 const Text(
                   'Join ResQ AI for intelligent personal protection.',
-                  style: TextStyle(color: AppColors.textSecondaryLight, fontSize: 15),
+                  style: TextStyle(
+                      color: AppColors.textSecondaryLight, fontSize: 15),
                 ),
                 const SizedBox(height: 28),
                 TextFormField(
@@ -66,7 +67,8 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
                     labelText: 'Full Name',
                     prefixIcon: Icon(Icons.person_outline),
                   ),
-                  validator: (val) => Validators.validateRequired(val, 'Full name'),
+                  validator: (val) =>
+                      Validators.validateRequired(val, 'Full name'),
                 ),
                 const SizedBox(height: 16),
                 TextFormField(
@@ -96,8 +98,11 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
                     labelText: 'Password',
                     prefixIcon: const Icon(Icons.lock_outline),
                     suffixIcon: IconButton(
-                      icon: Icon(_obscurePassword ? Icons.visibility_off : Icons.visibility),
-                      onPressed: () => setState(() => _obscurePassword = !_obscurePassword),
+                      icon: Icon(_obscurePassword
+                          ? Icons.visibility_off
+                          : Icons.visibility),
+                      onPressed: () =>
+                          setState(() => _obscurePassword = !_obscurePassword),
                     ),
                   ),
                   validator: Validators.validatePassword,
@@ -110,7 +115,8 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
                     labelText: 'Confirm Password',
                     prefixIcon: Icon(Icons.lock_reset_outlined),
                   ),
-                  validator: (val) => Validators.validateConfirmPassword(_passwordController.text, val),
+                  validator: (val) => Validators.validateConfirmPassword(
+                      _passwordController.text, val),
                 ),
                 const SizedBox(height: 28),
                 PrimaryButton(
@@ -122,12 +128,15 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    const Text('Already have an account? ', style: TextStyle(color: AppColors.textSecondaryLight)),
+                    const Text('Already have an account? ',
+                        style: TextStyle(color: AppColors.textSecondaryLight)),
                     GestureDetector(
                       onTap: () => context.pop(),
                       child: const Text(
                         'Sign In',
-                        style: TextStyle(color: AppColors.emergencyRed, fontWeight: FontWeight.bold),
+                        style: TextStyle(
+                            color: AppColors.emergencyRed,
+                            fontWeight: FontWeight.bold),
                       ),
                     ),
                   ],

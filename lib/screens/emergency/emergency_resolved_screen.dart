@@ -22,7 +22,8 @@ class EmergencyResolvedScreen extends StatelessWidget {
                   shape: BoxShape.circle,
                   color: AppColors.safeGreenLight,
                 ),
-                child: const Icon(Icons.check_circle_rounded, size: 60, color: AppColors.safeGreen),
+                child: const Icon(Icons.check_circle_rounded,
+                    size: 60, color: AppColors.safeGreen),
               ),
               const SizedBox(height: 24),
               const Text(
@@ -33,7 +34,8 @@ class EmergencyResolvedScreen extends StatelessWidget {
               const Text(
                 'You marked yourself safe. Your contacts have been notified and location tracking has been paused.',
                 textAlign: TextAlign.center,
-                style: TextStyle(color: AppColors.textSecondaryLight, fontSize: 15),
+                style: TextStyle(
+                    color: AppColors.textSecondaryLight, fontSize: 15),
               ),
               const SizedBox(height: 36),
               Card(
@@ -43,15 +45,18 @@ class EmergencyResolvedScreen extends StatelessWidget {
                     children: [
                       const Row(
                         children: [
-                          Icon(Icons.description_outlined, color: AppColors.accentBlue),
+                          Icon(Icons.description_outlined,
+                              color: AppColors.accentBlue),
                           SizedBox(width: 8),
-                          Text('Incident Report Generated', style: TextStyle(fontWeight: FontWeight.bold)),
+                          Text('Incident Report Generated',
+                              style: TextStyle(fontWeight: FontWeight.bold)),
                         ],
                       ),
                       const SizedBox(height: 8),
                       const Text(
                         'A complete timeline with GPS locations and recorded evidence has been compiled in your Reports vault.',
-                        style: TextStyle(fontSize: 13, color: AppColors.textSecondaryLight),
+                        style: TextStyle(
+                            fontSize: 13, color: AppColors.textSecondaryLight),
                       ),
                       const SizedBox(height: 12),
                       OutlinedButton(

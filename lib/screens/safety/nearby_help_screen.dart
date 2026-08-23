@@ -47,7 +47,7 @@ class NearbyHelpScreen extends StatelessWidget {
               leading: Container(
                 padding: const EdgeInsets.all(12),
                 decoration: BoxDecoration(
-                  color: (place['color'] as Color).withOpacity(0.12),
+                  color: (place['color'] as Color).withValues(alpha: 0.12),
                   shape: BoxShape.circle,
                 ),
                 child: Icon(place['icon'] as IconData, color: place['color'] as Color),

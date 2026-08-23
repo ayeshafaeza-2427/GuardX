@@ -1,6 +1,5 @@
 import '../models/user_model.dart';
 import '../models/emergency_contact.dart';
-import '../models/emergency_event.dart';
 import '../models/danger_zone.dart';
 import '../models/community_alert.dart';
 import '../models/check_in.dart';
@@ -50,7 +49,8 @@ class MockData {
     DangerZone(
       id: 'dz_1',
       title: 'Underpass Construction Zone',
-      description: 'Poor street lighting and isolated pedestrian walkway reported after 9 PM.',
+      description:
+          'Poor street lighting and isolated pedestrian walkway reported after 9 PM.',
       latitude: 28.6139,
       longitude: 77.2090,
       radiusMeters: 400,
@@ -60,7 +60,8 @@ class MockData {
     DangerZone(
       id: 'dz_2',
       title: 'Central Park West Exit',
-      description: 'Recent reported phone snatchings and low security presence.',
+      description:
+          'Recent reported phone snatchings and low security presence.',
       latitude: 28.6180,
       longitude: 77.2150,
       radiusMeters: 300,
@@ -73,7 +74,8 @@ class MockData {
     CommunityAlert(
       id: 'alert_1',
       title: 'Assistance Needed — Medical Alert',
-      description: 'Senior citizen requesting immediate neighbor assistance on Sector 4 Main Rd.',
+      description:
+          'Senior citizen requesting immediate neighbor assistance on Sector 4 Main Rd.',
       category: 'SOS',
       latitude: 28.6145,
       longitude: 77.2105,
@@ -87,7 +89,8 @@ class MockData {
     CommunityAlert(
       id: 'alert_2',
       title: 'Suspicious Vehicle Reported',
-      description: 'Unmarked black sedan lingering near Metro Gate 2 with lights off.',
+      description:
+          'Unmarked black sedan lingering near Metro Gate 2 with lights off.',
       category: 'Suspicious',
       latitude: 28.6160,
       longitude: 77.2120,
@@ -151,7 +154,8 @@ class MockData {
       id: 'rep_1',
       emergencyEventId: 'evt_1',
       timestamp: DateTime.now().subtract(const Duration(hours: 4)),
-      summary: 'Manual SOS triggered during late evening walk near Underpass. Trusted contacts and community volunteers notified. User safely reached home.',
+      summary:
+          'Manual SOS triggered during late evening walk near Underpass. Trusted contacts and community volunteers notified. User safely reached home.',
       timelineEvents: [
         '10:32 PM — SOS Button Held (2s trigger)',
         '10:32 PM — 3-Second Emergency Countdown finished',

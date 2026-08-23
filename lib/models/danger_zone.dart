@@ -6,7 +6,8 @@ class DangerZone {
   final double longitude;
   final double radiusMeters;
   final String riskLevel; // Low, Moderate, High, Critical
-  final String category; // High Crime, Poor Lighting, Unstaffed Area, Recent Incident
+  final String
+      category; // High Crime, Poor Lighting, Unstaffed Area, Recent Incident
 
   const DangerZone({
     required this.id,

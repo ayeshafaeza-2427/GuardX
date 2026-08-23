@@ -18,7 +18,7 @@ class LowBatteryModeScreen extends ConsumerWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Card(
+            const Card(
               color: AppColors.warningAmberLight,
               child: const Padding(
                 padding: EdgeInsets.all(16.0),

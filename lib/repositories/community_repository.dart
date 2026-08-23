@@ -6,7 +6,9 @@ class CommunityRepository {
 
   CommunityRepository(this._communityService);
 
-  Future<List<CommunityAlert>> getAlerts() => _communityService.getNearbyAlerts();
+  Future<List<CommunityAlert>> getAlerts() =>
+      _communityService.getNearbyAlerts();
 
-  Future<void> assist(String alertId) => _communityService.respondToAlert(alertId);
+  Future<void> assist(String alertId) =>
+      _communityService.respondToAlert(alertId);
 }

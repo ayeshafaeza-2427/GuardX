@@ -33,7 +33,8 @@ import '../screens/evidence/evidence_vault_screen.dart';
 import '../widgets/bottom_nav_bar.dart';
 
 final GlobalKey<NavigatorState> _rootNavigatorKey = GlobalKey<NavigatorState>();
-final GlobalKey<NavigatorState> _shellNavigatorKey = GlobalKey<NavigatorState>();
+final GlobalKey<NavigatorState> _shellNavigatorKey =
+    GlobalKey<NavigatorState>();
 
 final appRouter = GoRouter(
   navigatorKey: _rootNavigatorKey,
@@ -78,10 +79,15 @@ final appRouter = GoRouter(
       builder: (context, state, child) {
         int index = 0;
         final loc = state.matchedLocation;
-        if (loc.startsWith('/safety')) index = 1;
-        else if (loc.startsWith('/community')) index = 2;
-        else if (loc.startsWith('/reports')) index = 3;
-        else if (loc.startsWith('/profile')) index = 4;
+        if (loc.startsWith('/safety')) {
+          index = 1;
+        } else if (loc.startsWith('/community')) {
+          index = 2;
+        } else if (loc.startsWith('/reports')) {
+          index = 3;
+        } else if (loc.startsWith('/profile')) {
+          index = 4;
+        }
 
         return Scaffold(
           body: child,
@@ -143,11 +149,13 @@ final appRouter = GoRouter(
     ),
     GoRoute(
       path: '/community/alert/:id',
-      builder: (context, state) => AlertDetailsScreen(alertId: state.pathParameters['id'] ?? ''),
+      builder: (context, state) =>
+          AlertDetailsScreen(alertId: state.pathParameters['id'] ?? ''),
     ),
     GoRoute(
       path: '/reports/detail/:id',
-      builder: (context, state) => IncidentReportDetailsScreen(reportId: state.pathParameters['id'] ?? ''),
+      builder: (context, state) => IncidentReportDetailsScreen(
+          reportId: state.pathParameters['id'] ?? ''),
     ),
     GoRoute(
       path: '/contacts',
@@ -159,7 +167,8 @@ final appRouter = GoRouter(
     ),
     GoRoute(
       path: '/contacts/detail/:id',
-      builder: (context, state) => ContactDetailsScreen(contactId: state.pathParameters['id'] ?? ''),
+      builder: (context, state) =>
+          ContactDetailsScreen(contactId: state.pathParameters['id'] ?? ''),
     ),
     GoRoute(
       path: '/checkin',

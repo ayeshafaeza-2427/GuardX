@@ -98,7 +98,7 @@ class _SosButtonState extends State<SosButton> with SingleTickerProviderStateMix
                   height: 210,
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
-                    color: AppColors.emergencyRed.withOpacity(_isHolding ? 0.3 : 0.15 * (1 - _pulseController.value)),
+                    color: AppColors.emergencyRed.withValues(alpha: _isHolding ? 0.3 : 0.15 * (1 - _pulseController.value)),
                   ),
                 ),
                 // Circular progress ring during hold
@@ -125,7 +125,7 @@ class _SosButtonState extends State<SosButton> with SingleTickerProviderStateMix
                     ),
                     boxShadow: [
                       BoxShadow(
-                        color: AppColors.emergencyRed.withOpacity(0.5),
+                        color: AppColors.emergencyRed.withValues(alpha: 0.5),
                         blurRadius: 20,
                         spreadRadius: 4,
                         offset: const Offset(0, 8),

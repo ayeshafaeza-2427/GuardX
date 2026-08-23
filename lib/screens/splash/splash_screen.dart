@@ -53,7 +53,7 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
                 height: 110,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  color: AppColors.emergencyRed.withOpacity(0.15),
+                  color: AppColors.emergencyRed.withValues(alpha: 0.15),
                 ),
                 child: const Icon(
                   Icons.shield_rounded,

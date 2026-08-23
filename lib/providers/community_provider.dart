@@ -4,19 +4,23 @@ import '../services/interfaces/community_service.dart';
 import '../services/mock/mock_community_service.dart';
 import '../repositories/community_repository.dart';
 
-final communityServiceProvider = Provider<CommunityService>((ref) => MockCommunityService());
+final communityServiceProvider =
+    Provider<CommunityService>((ref) => MockCommunityService());
 final communityRepositoryProvider = Provider<CommunityRepository>((ref) {
   return CommunityRepository(ref.read(communityServiceProvider));
 });
 
-final communityAlertsProvider = StateNotifierProvider<CommunityAlertsNotifier, AsyncValue<List<CommunityAlert>>>((ref) {
+final communityAlertsProvider = StateNotifierProvider<CommunityAlertsNotifier,
+    AsyncValue<List<CommunityAlert>>>((ref) {
   return CommunityAlertsNotifier(ref.read(communityRepositoryProvider));
 });
 
-class CommunityAlertsNotifier extends StateNotifier<AsyncValue<List<CommunityAlert>>> {
+class CommunityAlertsNotifier
+    extends StateNotifier<AsyncValue<List<CommunityAlert>>> {
   final CommunityRepository _repository;
 
-  CommunityAlertsNotifier(this._repository) : super(const AsyncValue.loading()) {
+  CommunityAlertsNotifier(this._repository)
+      : super(const AsyncValue.loading()) {
     loadAlerts();
   }
 
