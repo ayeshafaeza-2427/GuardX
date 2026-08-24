@@ -9,6 +9,7 @@ void main() {
         child: SafeSphereApp(),
       ),
     );
+    await tester.pumpAndSettle();
     expect(find.byType(SafeSphereApp), findsOneWidget);
   });
 }

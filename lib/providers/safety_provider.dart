@@ -4,6 +4,7 @@ import '../services/mock/mock_ai_service.dart';
 import '../services/interfaces/map_service.dart';
 import '../services/mock/mock_map_service.dart';
 import '../models/danger_zone.dart';
+import '../models/location_event.dart';
 import 'location_provider.dart';
 
 final aiServiceProvider = Provider<AIService>((ref) => MockAIService());

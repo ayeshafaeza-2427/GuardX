@@ -19,9 +19,9 @@ void main() {
       ),
     );
 
-    expect(find.text('STATUS: SAFE'), findsOneWidget);
+    expect(find.text("YOU'RE SAFE"), findsOneWidget);
     expect(find.text('Connaught Place, New Delhi'), findsOneWidget);
     expect(find.text('88% Battery'), findsOneWidget);
-    expect(find.text('3 Contacts Active'), findsOneWidget);
+    expect(find.text('3 Contacts'), findsOneWidget);
   });
 }

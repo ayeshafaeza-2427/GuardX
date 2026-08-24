@@ -21,8 +21,13 @@ class Formatters {
   }
 
   static String formatDuration(Duration duration) {
-    final minutes = duration.inMinutes;
+    if (duration.isNegative) return '00:00';
+    final hours = duration.inHours;
+    final minutes = duration.inMinutes % 60;
     final seconds = duration.inSeconds % 60;
+    if (hours > 0) {
+      return '${hours.toString().padLeft(2, '0')}:${minutes.toString().padLeft(2, '0')}:${seconds.toString().padLeft(2, '0')}';
+    }
     return '${minutes.toString().padLeft(2, '0')}:${seconds.toString().padLeft(2, '0')}';
   }
 

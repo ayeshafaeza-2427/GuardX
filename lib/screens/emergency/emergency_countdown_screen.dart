@@ -6,6 +6,7 @@ import '../../app/theme/app_colors.dart';
 import '../../providers/emergency_provider.dart';
 import '../../providers/location_provider.dart';
 import '../../providers/settings_provider.dart';
+import '../../models/location_event.dart';
 
 class EmergencyCountdownScreen extends ConsumerStatefulWidget {
   final String triggerType;
