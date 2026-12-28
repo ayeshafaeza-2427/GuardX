@@ -1,16 +1,16 @@
-# 🛡️ GuardianGrid AI
+# 🛡️ GuardX
 
 ### AI-Powered Personal Safety & Emergency Response Platform
 
-**GuardianGrid AI** is a multi-layered personal safety and emergency response application built with **Flutter, Dart, Riverpod, GoRouter, Material 3, and an offline-first architecture**.
+**GuardX** is a multi-layered personal safety and emergency response application built with **Flutter, Dart, Riverpod, GoRouter, Material 3, and an offline-first architecture**.
 
 The application is designed to provide rapid emergency activation, trusted-contact escalation, community assistance, location-aware safety guidance, check-ins, trip monitoring, and evidence management — even when network connectivity is unreliable.
 
-> ⚠️ **Important:** GuardianGrid AI is a safety-assistance prototype and should not be considered a replacement for official emergency services, law enforcement, medical services, or other professional emergency-response systems.
+> ⚠️ **Important:** GuardX is a safety-assistance prototype and should not be considered a replacement for official emergency services, law enforcement, medical services, or other professional emergency-response systems.
 
 ---
 
-## 🚨 Why GuardianGrid AI?
+## 🚨 Why GuardX?
 
 During an emergency, users may have only a few seconds to react.
 
@@ -22,7 +22,7 @@ Traditional safety applications can depend heavily on:
 * A single emergency contact
 * External services being available
 
-**GuardianGrid AI takes a layered approach.**
+**GuardX takes a layered approach.**
 
 When an emergency is triggered, the system can progress through multiple response layers:
 
@@ -82,7 +82,7 @@ The architecture also supports **offline event queuing**, allowing emergency eve
 
 # 🧠 AI Context Risk Scoring
 
-GuardianGrid AI can calculate a contextual safety score between **0 and 100**.
+GuardX can calculate a contextual safety score between **0 and 100**.
 
 Example factors include:
 
@@ -112,7 +112,7 @@ The score is intended as a **decision-support indicator**, not a guarantee that 
 
 # 🏗️ Architecture
 
-GuardianGrid AI follows a layered architecture designed to keep UI, business logic, services, and persistence loosely coupled.
+GuardX follows a layered architecture designed to keep UI, business logic, services, and persistence loosely coupled.
 
 ```text
 ┌─────────────────────────────────────────────┐
@@ -260,7 +260,7 @@ flutter doctor
 
 ```bash
 git clone <YOUR_REPOSITORY_URL>
-cd GuardianGrid-AI
+cd GuardX
 ```
 
 ---
@@ -309,7 +309,7 @@ The application starts in **Demo Mode** by default.
 
 # 🎮 Demo Mode
 
-GuardianGrid AI uses dependency injection to allow the application to run without external production services.
+GuardX uses dependency injection to allow the application to run without external production services.
 
 ```dart
 class AppConfig {
@@ -559,7 +559,7 @@ The escalation policy should be configurable rather than hard-coded.
 
 # 🛡️ Security & Privacy
 
-Because GuardianGrid AI handles potentially sensitive safety information, production implementations should follow strict security practices.
+Because GuardX handles potentially sensitive safety information, production implementations should follow strict security practices.
 
 ### Recommended principles
 
@@ -624,7 +624,7 @@ TWILIO_PHONE_NUMBER=your_phone_number
 
 # 🧪 Testing Strategy
 
-GuardianGrid AI should use multiple testing layers.
+GuardX should use multiple testing layers.
 
 ### Unit Tests
 
@@ -730,9 +730,9 @@ dart format --output=none --set-exit-if-changed .
 
 ---
 
-# 🌟 What Makes GuardianGrid AI Different?
+# 🌟 What Makes GuardX Different?
 
-GuardianGrid AI is not designed around a single SOS button.
+GuardX is not designed around a single SOS button.
 
 It combines:
 
@@ -804,7 +804,7 @@ Then open a Pull Request.
 
 # 📜 License
 
-This project is developed as part of the **GuardianGrid AI personal safety initiative**.
+This project is developed as part of the **GuardX personal safety initiative**.
 
 See the repository license for applicable usage and distribution terms.
 
@@ -825,7 +825,7 @@ See the repository license for applicable usage and distribution terms.
 
 ## ⭐ Support the Project
 
-If you find GuardianGrid AI interesting:
+If you find GuardX interesting:
 
 ⭐ Star the repository
 🍴 Fork the project
