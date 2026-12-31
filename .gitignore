@@ -1,65 +1,69 @@
-# Miscellaneous
-*.class
-*.log
-*.pyc
-*.swp
-.DS_Store
-Thumbs.db
-.atom/
-.buildlog/
-.history
-.svn/
-.swiftpm/
+# Node / Next.js
+node_modules/
+frontend/.next/
+frontend/out/
+frontend/next-env.d.ts
+*.tsbuildinfo
 
-# User & IDE specific
-*.rs.bk
-*.user
-*.userosv
-*.suo
-*.sln.docstates
-.idea/
-*.iml
-.vscode/
+# Python / FastAPI
+__pycache__/
+*.py[cod]
+*$py.class
+backend/.venv/
+.venv/
+.pytest_cache/
+*.egg-info/
 
-# Flutter / Dart specific
-.dart_tool/
-.flutter-plugins
-.flutter-plugins-dependencies
-.packages
-.pub-cache/
-.pub/
-build/
+# Databases & Encrypted Evidence Vault (local runtime data)
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+backend/evidence_storage/
+evidence_storage/
+*.vault.enc
+*.enc
 
-# Secrets & Environment files
+# Environment & Secrets (never commit real credentials)
 .env
+.env.local
 .env.*
 !.env.example
-local.properties
-
-# Keystores & Certificates
-*.keystore
-*.jks
-*.p12
-*.key
+**/.env
+**/.env.local
+**/.env.*
+!**/.env.example
 *.pem
-*.mobileprovision
+*.key
+*.jks
+*.keystore
+**/key.properties
+**/local.properties
 
-# Firebase & Cloud Credentials
-google-services.json
-GoogleService-Info.plist
+# Flutter / Dart / Android Build Artifacts & Temp Dirs
+mobile/build/
+mobile/.dart_tool/
+mobile/.flutter-plugins
+mobile/.flutter-plugins-dependencies
+mobile/android_tmp/
+mobile/android/.gradle/
+mobile/android/.kotlin/
+mobile/android/build/
+mobile/android/app/debug/
+mobile/android/app/release/
+mobile/android/local.properties
+mobile/ios/Pods/
+mobile/ios/.symlinks/
+mobile/ios/Flutter/Generated.xcconfig
+mobile/ios/Flutter/flutter_export_environment.sh
+*.apk
+*.aab
+*.iml
 
-# Android specific
-android/app/debug/
-android/app/profile/
-android/app/release/
-android/app/app.iml
-android/.gradle/
-android/local.properties
-
-# iOS specific
-ios/Flutter/Generated.xcconfig
-ios/Flutter/flutter_export_environment.sh
-ios/Runner.xcodeproj/project.xcworkspace/
-ios/Runner.xcodeproj/xcuserdata/
-ios/Pods/
-Podfile.lock
+# Logs, IDE & OS
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

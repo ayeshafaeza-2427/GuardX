@@ -1,0 +1,62 @@
+# Complete local/self-hosted GuardX stack (PostgreSQL + PostGIS + FastAPI + Worker)
+# Usage: docker compose up --build -d
+services:
+  postgres:
+    image: postgis/postgis:16-3.4-alpine
+    container_name: guardx-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-guardx}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-guardx_dev_change_me}
+      POSTGRES_DB: ${POSTGRES_DB:-guardx}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - guardx_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-guardx} -d ${POSTGRES_DB:-guardx}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: ./backend
+    container_name: guardx-api
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      GUARDX_ENV: development
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-guardx}:${POSTGRES_PASSWORD:-guardx_dev_change_me}@postgres:5432/${POSTGRES_DB:-guardx}
+      ENABLE_POSTGIS: "true"
+      SECRET_KEY: ${SECRET_KEY:-change-me-before-production}
+      EVIDENCE_ENCRYPTION_KEY: ${EVIDENCE_ENCRYPTION_KEY:-}
+      NOTIFICATION_PROVIDER: ${NOTIFICATION_PROVIDER:-simulated}
+      AI_PROVIDER: ${AI_PROVIDER:-fallback}
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      CORS_ORIGINS: '["http://localhost:3000","http://127.0.0.1:3000"]'
+    ports:
+      - "8000:8000"
+    volumes:
+      - guardx_evidence:/app/evidence_storage
+
+  worker:
+    build:
+      context: ./backend
+    container_name: guardx-worker
+    depends_on:
+      postgres:
+        condition: service_healthy
+    command: ["python", "-m", "app.worker"]
+    environment:
+      GUARDX_ENV: development
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-guardx}:${POSTGRES_PASSWORD:-guardx_dev_change_me}@postgres:5432/${POSTGRES_DB:-guardx}
+      SECRET_KEY: ${SECRET_KEY:-change-me-before-production}
+      NOTIFICATION_PROVIDER: ${NOTIFICATION_PROVIDER:-simulated}
+      CHECKIN_WORKER_INTERVAL_SECONDS: "60"
+
+volumes:
+  guardx_pgdata:
+  guardx_evidence:

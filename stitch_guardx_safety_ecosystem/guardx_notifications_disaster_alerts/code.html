@@ -1,0 +1,250 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GuardX — Notifications &amp; Disaster Alerts</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'electric-cyan': '#00E5FF',
+        'midnight-navy': '#0A1128',
+        'teal-accent': '#14B8A6',
+        'violet-accent': '#7C3AED',
+        'safe': '#059669',
+        'on-safe': '#1C1C1C',
+        'safe-container': '#064E3B',
+        'on-safe-container': '#A7F3D0',
+        'caution': '#F59E0B',
+        'on-caution': '#1A1200',
+        'caution-container': '#451A03',
+        'on-caution-container': '#FDE68A',
+        'emergency': '#DC2626',
+        'on-emergency': '#FFFFFF',
+        'emergency-container': '#7F1D1D',
+        'on-emergency-container': '#FECACA',
+        'light-primary': '#006875',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#00E5FF',
+        'light-on-primary-container': '#00626E',
+        'light-secondary': '#575D78',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D8DEFE',
+        'light-on-secondary-container': '#5B617D',
+        'light-tertiary': '#732EE4',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#DBC7FF',
+        'light-on-tertiary-container': '#6E25DE',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F3FBFC',
+        'light-on-background': '#151D1E',
+        'light-surface': '#F3FBFC',
+        'light-surface-dim': '#D4DBDD',
+        'light-surface-bright': '#F3FBFC',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EDF5F7',
+        'light-surface-container': '#E8EFF1',
+        'light-surface-container-high': '#E2E9EB',
+        'light-surface-container-highest': '#DCE4E5',
+        'light-on-surface': '#151D1E',
+        'light-surface-variant': '#D6E5E9',
+        'light-on-surface-variant': '#3B494C',
+        'light-outline': '#6B7A7D',
+        'light-outline-variant': '#BAC9CC',
+        'light-inverse-surface': '#2A3233',
+        'light-inverse-on-surface': '#EAF2F4',
+        'light-inverse-primary': '#00DAF3',
+        'dark-primary': '#C3F5FF',
+        'dark-on-primary': '#00363D',
+        'dark-primary-container': '#00E5FF',
+        'dark-on-primary-container': '#00626E',
+        'dark-secondary': '#BFC5E4',
+        'dark-on-secondary': '#292F48',
+        'dark-secondary-container': '#424862',
+        'dark-on-secondary-container': '#B1B7D6',
+        'dark-tertiary': '#F3E8FF',
+        'dark-on-tertiary': '#3F008E',
+        'dark-tertiary-container': '#DBC7FF',
+        'dark-on-tertiary-container': '#6E25DE',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0D1516',
+        'dark-on-background': '#DCE4E5',
+        'dark-surface': '#0D1516',
+        'dark-surface-dim': '#0D1516',
+        'dark-surface-bright': '#333A3C',
+        'dark-surface-container-lowest': '#080F11',
+        'dark-surface-container-low': '#151D1E',
+        'dark-surface-container': '#192122',
+        'dark-surface-container-high': '#242B2D',
+        'dark-surface-container-highest': '#2E3638',
+        'dark-on-surface': '#DCE4E5',
+        'dark-surface-variant': '#3B494C',
+        'dark-on-surface-variant': '#BAC9CC',
+        'dark-outline': '#849396',
+        'dark-outline-variant': '#3B494C',
+        'dark-inverse-surface': '#DCE4E5',
+        'dark-inverse-on-surface': '#2A3233',
+        'dark-inverse-primary': '#006875',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+        'page-margin-desktop': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Rubik"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background dark:bg-dark-background dark:text-dark-on-background font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto flex flex-col bg-light-surface dark:bg-dark-surface relative pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <header class="sticky top-0 z-30 bg-light-surface/90 dark:bg-dark-surface/90 backdrop-blur-md border-b border-light-outline-variant dark:border-dark-outline-variant px-page-margin py-gutter-md flex items-center justify-between gap-gutter-sm">
+      <a href="../mobile-safety-dashboard/MobileSafetyDashboard.html" aria-label="Back to Home" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant">
+        <span class="material-symbols-outlined text-title-md">arrow_back</span>
+      </a>
+      <h1 class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Alerts &amp; Notifications</h1>
+      <span class="px-gutter-sm py-0.5 rounded-full bg-light-primary text-light-on-primary dark:bg-dark-primary-container dark:text-dark-on-primary-container font-mono text-label-sm" data-design-text-token="label-sm">4</span>
+    </header>
+
+    <main class="px-page-margin py-gutter-lg flex flex-col gap-gutter-md">
+
+      <!-- Disaster & Public Safety Alert Banner -->
+      <article class="rounded-xl bg-caution-container text-on-caution-container p-gutter-lg flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-gutter-xs">
+            <span class="material-symbols-outlined" aria-hidden="true">thunderstorm</span>
+            <h2 class="font-title text-title-md" data-design-text-token="title-md">Coastal Wind &amp; Flood Advisory</h2>
+          </div>
+          <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">NWS · Active</span>
+        </div>
+        <p class="font-body text-body-sm" data-design-text-token="body-sm">
+          Bayfront &amp; Embarcadero corridors · Gusts up to 45 mph until 11:30 PM. Avoid waterfront underpasses; 3 shelters open.
+        </p>
+      </article>
+
+      <!-- Categorized Notification Feed -->
+      <article class="rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
+        <div class="flex items-center justify-between">
+          <span class="font-label text-label-sm text-light-primary dark:text-electric-cyan" data-design-text-token="label-sm">Check-In Reminder</span>
+          <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">12m ago</span>
+        </div>
+        <p class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-md">Evening Return check-in due at 8:00 PM.</p>
+        <a href="../mobile-smart-checkin/MobileSmartCheckIn.html" class="font-label text-label-sm text-light-primary dark:text-electric-cyan pt-1">Open Check-In Timeline</a>
+      </article>
+
+      <article class="rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
+        <div class="flex items-center justify-between">
+          <span class="font-label text-label-sm text-teal-accent" data-design-text-token="label-sm">Trusted Contact Update</span>
+          <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">28m ago</span>
+        </div>
+        <p class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-md">Dr. Arjun Rao accepted your live journey share.</p>
+      </article>
+
+      <article class="rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
+        <div class="flex items-center justify-between">
+          <span class="font-label text-label-sm text-caution" data-design-text-token="label-sm">Community Incident</span>
+          <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">41m ago</span>
+        </div>
+        <p class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-md">Streetlight outage verified at 4th &amp; Howard St.</p>
+      </article>
+    </main>
+
+    <!-- Persistent Mobile Bottom Navigation -->
+    <nav aria-label="Primary mobile navigation" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] z-40 bg-light-surface-container-low/95 dark:bg-dark-surface-container-lowest/95 backdrop-blur-md border-t border-light-outline-variant dark:border-dark-outline-variant px-gutter-sm py-gutter-sm grid grid-cols-5 items-center">
+      <a href="../mobile-safety-dashboard/MobileSafetyDashboard.html" class="flex flex-col items-center gap-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        <span class="material-symbols-outlined text-title-lg">home</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Home</span>
+      </a>
+      <a href="../mobile-safety-map-routes/MobileSafetyMapRoutes.html" class="flex flex-col items-center gap-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        <span class="material-symbols-outlined text-title-lg">map</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Map</span>
+      </a>
+      <a href="../mobile-copilot/MobileCopilot.html" class="flex flex-col items-center gap-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        <span class="material-symbols-outlined text-title-lg">smart_toy</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Copilot</span>
+      </a>
+      <a href="../mobile-safety-circle/MobileSafetyCircle.html" class="flex flex-col items-center gap-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        <span class="material-symbols-outlined text-title-lg">group</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Circle</span>
+      </a>
+      <a href="../mobile-profile-settings/MobileProfileSettings.html" class="flex flex-col items-center gap-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        <span class="material-symbols-outlined text-title-lg">person</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Profile</span>
+      </a>
+    </nav>
+  </div>
+
+
+</body></html>

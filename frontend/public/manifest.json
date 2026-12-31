@@ -1,0 +1,18 @@
+{
+  "name": "GuardX — Intelligence that protects",
+  "short_name": "GuardX",
+  "description": "AI-powered personal safety, intelligent navigation, and multi-layer emergency coordination ecosystem.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0D1516",
+  "theme_color": "#00E5FF",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/icons/guardx-shield.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
